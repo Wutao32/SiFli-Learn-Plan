@@ -21,7 +21,17 @@ scons --board=sf32lb52-lchspi-ulp -j8
 烧录（Linux/WSL）：
 
 ```bash
-build_sf32lb52-lchspi-ulp_hcpu/uart_download.sh
+build_sf32lb52-lchspi-ulp_hcpu/uart_download.sh -p /dev/ttyUSB0
+```
+
+如果 1 Mbps 在 usbipd 直通下超时，改用 460800：
+
+```bash
+cd build_sf32lb52-lchspi-ulp_hcpu
+sftool -p /dev/ttyUSB0 -c SF32LB52 -m nor -b 460800 \
+  write_flash "bootloader/bootloader.bin@0x12010000" \
+              "main.bin@0x12020000" \
+              "ftab/ftab.bin@0x12000000"
 ```
 
 烧录（Windows）：
@@ -30,7 +40,7 @@ build_sf32lb52-lchspi-ulp_hcpu/uart_download.sh
 build_sf32lb52-lchspi-ulp_hcpu\uart_download.bat
 ```
 
-Windows 下按提示输入 COM 号（黄山派 CH340 常见为 `COM7`）。本仓库已在 2026-11-29 用 `COM7` 实测通过，记录见 [VERIFY.md](VERIFY.md)。
+Windows 下按提示输入 COM 号（黄山派 CH340 常见为 `COM7`）。本仓库已在 2026-11-29 用 Windows `COM7` 和 WSL `/dev/ttyUSB0` 两条路径实测通过，记录见 [VERIFY.md](VERIFY.md)。
 
 simulator:
 ```bash

@@ -49,7 +49,7 @@ build_sf32lb52-lchspi-ulp_hcpu/
 
 ## 烧录
 
-因为 WSL 没有直通 CH340，使用 Windows 侧 `sftool` 烧录 `COM7`：
+### 方式 A：Windows 侧（COM7）
 
 ```powershell
 sftool.exe -p COM7 -c SF32LB52 -m nor write_flash `
@@ -59,6 +59,46 @@ sftool.exe -p COM7 -c SF32LB52 -m nor write_flash `
 ```
 
 > 也可以直接运行 `build_sf32lb52-lchspi-ulp_hcpu\uart_download.bat`，输入 `7`（对应 COM7）。
+
+### 方式 B：WSL + usbipd 直通（推荐）
+
+Windows PowerShell（设备已 `Shared` 时可跳过 `bind`）：
+
+```powershell
+usbipd list
+usbipd bind --busid 1-9      # 仅首次需要，管理员权限
+usbipd attach --wsl --busid 1-9
+```
+
+WSL 侧确认：
+
+```bash
+ls -l /dev/ttyUSB0
+dmesg | tail -20
+```
+
+烧录（实测 1 Mbps 在 usbipd 下会超时，460800 稳定）：
+
+```bash
+cd build_sf32lb52-lchspi-ulp_hcpu
+sftool -p /dev/ttyUSB0 -c SF32LB52 -m nor -b 460800 \
+  write_flash "bootloader/bootloader.bin@0x12010000" \
+              "main.bin@0x12020000" \
+              "ftab/ftab.bin@0x12000000"
+```
+
+烧录完成后，WSL 侧用 RTS 复位并读取日志：
+
+```python
+import serial, time
+s = serial.Serial('/dev/ttyUSB0', 1000000, timeout=1)
+s.setRTS(True); time.sleep(0.15); s.setRTS(False)
+time.sleep(2.5)
+print(s.read(16384).decode('utf-8', 'replace'))
+s.close()
+```
+
+> 用完想还给 Windows：在 PowerShell 执行 `usbipd detach --busid 1-9`。
 
 ## 串口验证
 
