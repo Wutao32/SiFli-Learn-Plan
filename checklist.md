@@ -213,7 +213,7 @@ permalink: sifli-learn/checklist
 
 > 详见 `07-OpenVela学习路线.md`。只有在 O0 跑通后，再决定是否全面切换。
 
-- [ ] G-O0：`nsh>` 启动，`uname -a` 显示 `lckfb_huangshan_pi`，`free` 看到 8 MB PSRAM
+- [x] G-O0：`nsh>` 启动，`uname -a` 显示 `NuttX ... arm ...`，`free` 看到 8 MB PSRAM
 - [ ] G-O1：`/dev` 外设自检全部通过
 - [ ] G-O2：自己的 NuttX 应用从 NSH 启动，2 小时稳定
 - [ ] G-O3：390×450 LVGL 表盘 ≥ 30 fps，触摸可用

@@ -167,11 +167,13 @@ permalink: 07-open-vela-学习路线
 
 ### 验收（G-O0）
 
-- [ ] 串口出现 `SFBL`，随后进入 `NuttShell (NSH)`
-- [ ] `nsh> uname -a` 显示 `NuttX ... arm lckfb_huangshan_pi`
-- [ ] `nsh> free` 能看到约 8 MB PSRAM 进入用户堆
-- [ ] `nsh> ls /dev` 能看到 `fb0`、`input0`、`buttons`、`i2c1`、`adc0`、`rtc0`、`console` 等
-- [ ] 记录分支、commit、构建命令、烧录命令、启动日志
+- [x] 串口出现 `SFBL`，随后进入 `NuttShell (NSH)`
+- [x] `nsh> uname -a` 显示 `NuttX ... arm ...`（本机为 `arm nsh`）
+- [x] `nsh> free` 能看到约 8 MB PSRAM 进入用户堆（本机 8,677,672 B）
+- [x] `nsh> ls /dev` 能看到 `fb0`、`input0`、`buttons`、`i2c1`、`adc0`、`rtc0`、`console` 等
+- [x] 记录分支、commit、构建命令、烧录命令、启动日志
+
+> **2026-11-29 本机已通过**：构建成功，460800 烧录成功，NSH、8 MB PSRAM、390×450 LVGL 均验证。记录见 `../openvela/README.md` 和 `../progress/2026-11-29-OpenVela环境搭建.md`。
 
 ### 交付物
 

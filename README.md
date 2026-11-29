@@ -32,12 +32,14 @@ permalink: sifli-learn/readme
 | `资料/` | 芯片/模组/用户手册 PDF 本地副本（已纳入 Git） |
 | `scripts/fetch_docs.sh` | 重新下载官方 PDF |
 | `progress/` | 按日期存档的学习进度与复盘 |
+| `openvela/` | OpenVela 工作区笔记、构建/烧录/串口脚本 |
 
 > 打开 `index.html` 可以看到带进度勾选的可视化路线图；所有勾选保存在浏览器本地。
 
 ## 当前进度
 
 - **2026-11-29 · P0**：环境搭建、`hello_world` 编译、Windows/WSL 双路径烧录、串口验证、usbipd 自动重连。详见 [progress/2026-11-29-环境与第一个Demo.md](progress/2026-11-29-环境与第一个Demo.md)。
+- **2026-11-29 · OpenVela O0**：复用 `/home/sf/openvela` 工作区，补齐 git-lfs / Zig host 工具，构建并 460800 烧录，NSH、8 MB PSRAM、LVGL 全部验证通过。详见 [progress/2026-11-29-OpenVela环境搭建.md](progress/2026-11-29-OpenVela环境搭建.md)。
 
 ## 知识库 MCP
 
