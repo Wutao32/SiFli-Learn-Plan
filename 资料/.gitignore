@@ -1,1 +1,2 @@
+# 已跟踪的 PDF 不受影响；新增 PDF 如需入库请使用 git add -f
 *.pdf

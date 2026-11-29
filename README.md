@@ -24,7 +24,7 @@
 | `scripts/render_roadmaps.py` | 生成本地 SVG 的脚本（无第三方依赖） |
 | `index.html` | 可视化总览页，可离线打开 |
 | `assets/` | 板卡框图等本地资料 |
-| `资料/` | 芯片/模组/用户手册 PDF 本地副本（默认不进 Git） |
+| `资料/` | 芯片/模组/用户手册 PDF 本地副本（已纳入 Git） |
 | `scripts/fetch_docs.sh` | 重新下载官方 PDF |
 
 > 打开 `index.html` 可以看到带进度勾选的可视化路线图；所有勾选保存在浏览器本地。
