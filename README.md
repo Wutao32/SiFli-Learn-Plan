@@ -59,6 +59,8 @@ permalink: sifli-learn/readme
 
 已安装 **Basic Memory**（本地 Markdown 知识库），并把本仓库作为 `sifli-learn` 项目索引。安装、中文检索配置、工具说明见 [03-资料库.md](03-资料库.md) 第 11 节；实测记录见 [progress/2026-11-29-知识库MCP配置.md](progress/2026-11-29-知识库MCP配置.md)。
 
+PDF 阅读使用 **pdf-mcp**（PyMuPDF）：可提取文本/目录、全文搜索、渲染页面 PNG。安装与工具见 [03-资料库.md](03-资料库.md) 第 13 节；原理图页索引见 [hardware/schematic.md](hardware/schematic.md)。
+
 ---
 
 ## 60 秒认识黄山派
