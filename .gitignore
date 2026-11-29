@@ -4,3 +4,7 @@ Thumbs.db
 *.tmp
 __pycache__/
 *.pyc
+
+# SiFli build outputs
+demos/**/project/build_*/
+demos/**/project/.sconsign.dblite
