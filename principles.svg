@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 1080 720" role="img" aria-label="第一性原理六要素">
+
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#080c18"/>
+      <stop offset="0.55" stop-color="#0b1020"/>
+      <stop offset="1" stop-color="#0d1526"/>
+    </linearGradient>
+    <linearGradient id="spine" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#58a6ff"/>
+      <stop offset="0.35" stop-color="#39d0d8"/>
+      <stop offset="0.6" stop-color="#f0883e"/>
+      <stop offset="0.82" stop-color="#a371f7"/>
+      <stop offset="1" stop-color="#e3b341"/>
+    </linearGradient>
+    <linearGradient id="cap" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6e40c9"/>
+      <stop offset="0.55" stop-color="#1f6feb"/>
+      <stop offset="1" stop-color="#39d0d8"/>
+    </linearGradient>
+    <linearGradient id="heroGlow" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#58a6ff" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#a371f7" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1e293b" stroke-width="1"/>
+    </pattern>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#000000" flood-opacity="0.35"/>
+    </filter>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="40"/>
+    </filter>
+  </defs>
+
+
+  <rect width="1080" height="720" fill="url(#bg)"/>
+  <rect width="1080" height="720" fill="url(#grid)" opacity="0.35"/>
+  <circle cx="1000" cy="40" r="220" fill="url(#heroGlow)" filter="url(#soft)"/>
+
+
+  <text x="80" y="62" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="13" letter-spacing="3" fill="#39d0d8">FIRST PRINCIPLES · SIX INVARIANTS</text>
+  <text x="80" y="116" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="42" font-weight="800" fill="#e6edf3">六个不变量</text>
+  <text x="80" y="150" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="17" fill="#9aa7b8">不随芯片和 SDK 改变的事实，推导出整个学习路径</text>
+  <g transform="translate(780, 52)">
+    <rect width="220" height="40" rx="20" fill="#0f172a" stroke="#243044"/>
+    <circle cx="22" cy="20" r="5" fill="#3fb950"/>
+    <text x="38" y="26" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="14" fill="#e6edf3">从事实出发</text>
+  </g>
+
+<g filter="url(#shadow)"><rect x="80" y="190" width="456" height="150" rx="16" fill="#111827" stroke="#58a6ff" stroke-opacity="0.45"/><rect x="80" y="190" width="6" height="150" rx="3" fill="#58a6ff"/></g>
+<text x="104" y="228" font-family="'JetBrains Mono','Cascadia Code','SFMono-Regular',Consolas,monospace" font-size="13" font-weight="800" fill="#58a6ff" text-anchor="start" opacity="1.0">01</text>
+<text x="138" y="228" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="24" font-weight="800" fill="#e6edf3" text-anchor="start" opacity="1.0">计算</text>
+<text x="104" y="262" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="16" font-weight="600" fill="#58a6ff" text-anchor="start" opacity="1.0">状态 × 指令 × 时钟</text>
+<text x="104" y="294" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="13" font-weight="400" fill="#9aa7b8" text-anchor="start" opacity="1.0">CPU 每周期做有限的事；中断打断顺序；双核是分工。</text>
+<g filter="url(#shadow)"><rect x="568" y="190" width="456" height="150" rx="16" fill="#111827" stroke="#39d0d8" stroke-opacity="0.45"/><rect x="568" y="190" width="6" height="150" rx="3" fill="#39d0d8"/></g>
+<text x="592" y="228" font-family="'JetBrains Mono','Cascadia Code','SFMono-Regular',Consolas,monospace" font-size="13" font-weight="800" fill="#39d0d8" text-anchor="start" opacity="1.0">02</text>
+<text x="626" y="228" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="24" font-weight="800" fill="#e6edf3" text-anchor="start" opacity="1.0">存储</text>
+<text x="592" y="262" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="16" font-weight="600" fill="#39d0d8" text-anchor="start" opacity="1.0">容量 × 带宽 × 延迟</text>
+<text x="592" y="294" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="13" font-weight="400" fill="#9aa7b8" text-anchor="start" opacity="1.0">SRAM 快而小，PSRAM 大而慢，Flash 掉电保持。</text>
+<g filter="url(#shadow)"><rect x="80" y="358" width="456" height="150" rx="16" fill="#111827" stroke="#3fb950" stroke-opacity="0.45"/><rect x="80" y="358" width="6" height="150" rx="3" fill="#3fb950"/></g>
+<text x="104" y="396" font-family="'JetBrains Mono','Cascadia Code','SFMono-Regular',Consolas,monospace" font-size="13" font-weight="800" fill="#3fb950" text-anchor="start" opacity="1.0">03</text>
+<text x="138" y="396" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="24" font-weight="800" fill="#e6edf3" text-anchor="start" opacity="1.0">交互</text>
+<text x="104" y="430" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="16" font-weight="600" fill="#3fb950" text-anchor="start" opacity="1.0">物理量 ↔ 信号 ↔ 协议</text>
+<text x="104" y="462" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="13" font-weight="400" fill="#9aa7b8" text-anchor="start" opacity="1.0">GPIO / ADC / PWM / I2C /</text>
+<text x="104" y="484" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="13" font-weight="400" fill="#9aa7b8" text-anchor="start" opacity="1.0">SPI / QSPI / UART。</text>
+<g filter="url(#shadow)"><rect x="568" y="358" width="456" height="150" rx="16" fill="#111827" stroke="#f0883e" stroke-opacity="0.45"/><rect x="568" y="358" width="6" height="150" rx="3" fill="#f0883e"/></g>
+<text x="592" y="396" font-family="'JetBrains Mono','Cascadia Code','SFMono-Regular',Consolas,monospace" font-size="13" font-weight="800" fill="#f0883e" text-anchor="start" opacity="1.0">04</text>
+<text x="626" y="396" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="24" font-weight="800" fill="#e6edf3" text-anchor="start" opacity="1.0">并发</text>
+<text x="592" y="430" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="16" font-weight="600" fill="#f0883e" text-anchor="start" opacity="1.0">中断 × 调度 × 同步</text>
+<text x="592" y="462" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="13" font-weight="400" fill="#9aa7b8" text-anchor="start" opacity="1.0">线程、优先级、队列、互斥量、临界区。</text>
+<g filter="url(#shadow)"><rect x="80" y="526" width="456" height="150" rx="16" fill="#111827" stroke="#a371f7" stroke-opacity="0.45"/><rect x="80" y="526" width="6" height="150" rx="3" fill="#a371f7"/></g>
+<text x="104" y="564" font-family="'JetBrains Mono','Cascadia Code','SFMono-Regular',Consolas,monospace" font-size="13" font-weight="800" fill="#a371f7" text-anchor="start" opacity="1.0">05</text>
+<text x="138" y="564" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="24" font-weight="800" fill="#e6edf3" text-anchor="start" opacity="1.0">显示与声音</text>
+<text x="104" y="598" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="16" font-weight="600" fill="#a371f7" text-anchor="start" opacity="1.0">像素 × 帧率 / 采样 × 位深</text>
+<text x="104" y="630" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="13" font-weight="400" fill="#9aa7b8" text-anchor="start" opacity="1.0">带宽决定画面；时钟与缓冲决定声音。</text>
+<g filter="url(#shadow)"><rect x="568" y="526" width="456" height="150" rx="16" fill="#111827" stroke="#e3b341" stroke-opacity="0.45"/><rect x="568" y="526" width="6" height="150" rx="3" fill="#e3b341"/></g>
+<text x="592" y="564" font-family="'JetBrains Mono','Cascadia Code','SFMono-Regular',Consolas,monospace" font-size="13" font-weight="800" fill="#e3b341" text-anchor="start" opacity="1.0">06</text>
+<text x="626" y="564" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="24" font-weight="800" fill="#e6edf3" text-anchor="start" opacity="1.0">能量与无线</text>
+<text x="592" y="598" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="16" font-weight="600" fill="#e3b341" text-anchor="start" opacity="1.0">V × I × t / 射频 × 协议</text>
+<text x="592" y="630" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="13" font-weight="400" fill="#9aa7b8" text-anchor="start" opacity="1.0">续航是占空比设计，不是单个开关。</text>
+</svg>

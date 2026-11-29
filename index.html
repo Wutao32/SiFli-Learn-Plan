@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="思澈黄山派 12 周第一性原理学习路线图、阶段计划与进度清单">
+<title>思澈黄山派 · 12 周学习路线图</title>
+<style>
+  :root{
+    --bg:#080c18;
+    --panel:#111827;
+    --panel-2:#0f172a;
+    --line:#243044;
+    --text:#e6edf3;
+    --muted:#9aa7b8;
+    --blue:#58a6ff;
+    --cyan:#39d0d8;
+    --green:#3fb950;
+    --orange:#f0883e;
+    --purple:#a371f7;
+    --pink:#f778ba;
+    --yellow:#e3b341;
+    --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:"Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei","PingFang SC","WenQuanYi Micro Hei",system-ui,sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--blue);text-decoration:none}
+  a:hover{text-decoration:underline}
+  code,pre{font-family:"JetBrains Mono","Cascadia Code",SFMono-Regular,Consolas,monospace}
+  .bg{
+    position:fixed;inset:0;z-index:-2;
+    background:
+      radial-gradient(900px 500px at 85% -5%, rgba(88,166,255,.18), transparent 60%),
+      radial-gradient(700px 420px at 5% 20%, rgba(163,113,247,.13), transparent 60%),
+      radial-gradient(800px 500px at 50% 110%, rgba(57,208,216,.10), transparent 60%),
+      var(--bg);
+  }
+  .bg::after{
+    content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background-image:linear-gradient(rgba(36,48,68,.35) 1px, transparent 1px),
+                     linear-gradient(90deg, rgba(36,48,68,.35) 1px, transparent 1px);
+    background-size:48px 48px;
+    mask-image:radial-gradient(circle at 50% 0%, #000 0%, transparent 70%);
+  }
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+  .eyebrow{
+    font-size:12px;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--cyan);font-weight:700;margin-bottom:14px;
+  }
+  .hero{padding:84px 0 44px;position:relative}
+  .hero h1{
+    font-size:clamp(40px,6.2vw,72px);line-height:1.05;margin:0 0 20px;
+    letter-spacing:-.03em;font-weight:800;
+  }
+  .grad{
+    background:linear-gradient(100deg,var(--blue),var(--cyan) 40%,var(--purple) 75%,var(--pink));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .lead{font-size:19px;color:var(--muted);max-width:760px;margin:0 0 28px}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:44px}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:11px 18px;border-radius:999px;border:1px solid var(--line);
+    background:rgba(17,24,39,.7);color:var(--text);font-size:14px;font-weight:600;
+    transition:transform .15s ease,border-color .15s ease,background .15s ease;
+  }
+  .btn:hover{text-decoration:none;transform:translateY(-1px);border-color:#3b4b63}
+  .btn.primary{background:linear-gradient(120deg,#1f6feb,#39d0d8);border-color:transparent;color:#04101f}
+  .btn.ghost{background:transparent}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .stat{
+    background:rgba(17,24,39,.72);border:1px solid var(--line);border-radius:14px;
+    padding:16px 18px;backdrop-filter:blur(8px);
+  }
+  .stat b{display:block;font-size:28px;line-height:1.1;letter-spacing:-.02em}
+  .stat span{font-size:12px;color:var(--muted)}
+  .nav{
+    position:sticky;top:0;z-index:20;
+    background:rgba(8,12,24,.78);backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:10px;padding-bottom:10px;scrollbar-width:none}
+  .nav .wrap::-webkit-scrollbar{display:none}
+  .nav a{
+    white-space:nowrap;padding:7px 13px;border-radius:999px;color:var(--muted);
+    font-size:13px;font-weight:600;border:1px solid transparent;
+  }
+  .nav a:hover{color:var(--text);background:var(--panel);text-decoration:none;border-color:var(--line)}
+  section{padding:72px 0;scroll-margin-top:64px}
+  .section-head{max-width:820px;margin-bottom:34px}
+  .section-head h2{font-size:clamp(28px,3.6vw,40px);line-height:1.15;margin:0 0 12px;letter-spacing:-.02em}
+  .section-head p{color:var(--muted);font-size:16px;margin:0}
+  .panel{
+    background:linear-gradient(180deg,rgba(17,24,39,.92),rgba(15,23,42,.92));
+    border:1px solid var(--line);border-radius:var(--radius);
+    padding:18px;box-shadow:0 24px 70px rgba(0,0,0,.25);
+  }
+  .panel img{display:block;width:100%;height:auto;border-radius:12px}
+  .panel-note{margin:14px 4px 2px;color:var(--muted);font-size:13px}
+  .principles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px}
+  .principle{
+    background:rgba(17,24,39,.8);border:1px solid var(--line);border-radius:16px;
+    padding:20px 20px 18px;position:relative;overflow:hidden;
+  }
+  .principle::before{
+    content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c);
+  }
+  .principle .num{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--c);font-weight:700;letter-spacing:.1em}
+  .principle h3{margin:6px 0 4px;font-size:20px}
+  .principle .formula{font-size:13px;color:var(--c);font-weight:600;margin-bottom:8px}
+  .principle p{margin:0;color:var(--muted);font-size:14px}
+  .phase-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  .phase{
+    background:rgba(17,24,39,.82);border:1px solid var(--line);border-left:4px solid var(--c);
+    border-radius:16px;padding:22px 22px 18px;display:flex;flex-direction:column;gap:10px;
+  }
+  .phase-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .phase-code{font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:700;color:var(--c);letter-spacing:.08em}
+  .phase-week{font-size:12px;color:var(--muted);background:var(--panel-2);border:1px solid var(--line);padding:3px 9px;border-radius:999px;white-space:nowrap}
+  .phase h3{margin:0;font-size:22px;letter-spacing:-.01em}
+  .phase ul{margin:0;padding-left:18px;color:var(--muted);font-size:14px}
+  .phase li{margin:3px 0}
+  .gate{
+    margin-top:auto;display:flex;gap:8px;align-items:flex-start;
+    background:rgba(63,185,80,.09);border:1px solid rgba(63,185,80,.3);
+    border-radius:10px;padding:8px 11px;color:#b7f0c0;font-size:12.5px;font-weight:600;
+  }
+  .gate .diamond{color:var(--green);line-height:1.4}
+  .phase.capstone{
+    grid-column:1/-1;border-left:0;border:1px solid transparent;
+    background:linear-gradient(var(--panel),var(--panel)) padding-box,
+               linear-gradient(120deg,var(--purple),var(--blue),var(--cyan)) border-box;
+  }
+  .phase.capstone .phase-code{color:var(--purple)}
+  .timeline-table{width:100%;border-collapse:collapse;margin-top:18px;font-size:14px}
+  .timeline-table th,.timeline-table td{padding:11px 12px;border-bottom:1px solid var(--line);text-align:left}
+  .timeline-table th{color:var(--muted);font-size:12px;letter-spacing:.05em;text-transform:uppercase}
+  .timeline-table td:first-child{color:var(--cyan);font-weight:600;white-space:nowrap}
+  .progress-panel{margin-top:18px}
+  .progress-top{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:12px}
+  .progress-top b{font-size:28px;letter-spacing:-.02em}
+  .progress-top span{color:var(--muted);font-size:13px}
+  .bar{height:10px;border-radius:999px;background:#0a1220;border:1px solid var(--line);overflow:hidden}
+  .bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--cyan),var(--green));transition:width .35s ease}
+  .check-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:20px 0 16px}
+  .check{
+    display:flex;gap:11px;align-items:flex-start;cursor:pointer;
+    background:rgba(15,23,42,.65);border:1px solid var(--line);border-radius:12px;
+    padding:11px 12px;font-size:13.5px;color:var(--muted);position:relative;
+    transition:border-color .15s ease,background .15s ease;
+  }
+  .check:hover{border-color:#3b4b63;background:rgba(17,24,39,.9)}
+  .check input{position:absolute;opacity:0;width:0;height:0}
+  .check .box{
+    flex:0 0 18px;width:18px;height:18px;border-radius:6px;border:1.5px solid #3b4b63;
+    margin-top:2px;display:grid;place-items:center;background:#0a1220;transition:.15s ease;
+  }
+  .check input:checked + .box{background:var(--green);border-color:var(--green)}
+  .check input:checked + .box::after{content:"✓";color:#04140a;font-size:12px;font-weight:900}
+  .check input:focus-visible + .box{outline:2px solid var(--blue);outline-offset:2px}
+  .check input:checked ~ .txt{color:var(--text)}
+  .check .txt strong{color:var(--text);font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.05em;margin-right:5px}
+  .progress-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .small-btn{
+    border:1px solid var(--line);background:var(--panel-2);color:var(--muted);
+    border-radius:999px;padding:7px 12px;font-size:12px;cursor:pointer;font-family:inherit;
+  }
+  .small-btn:hover{color:var(--text);border-color:#3b4b63}
+  .resources{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
+  .resource{
+    display:flex;flex-direction:column;gap:5px;background:rgba(17,24,39,.8);
+    border:1px solid var(--line);border-radius:14px;padding:17px 18px;
+    transition:transform .15s ease,border-color .15s ease;
+  }
+  .resource:hover{transform:translateY(-2px);border-color:#3b4b63;text-decoration:none}
+  .resource .tag{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan);font-weight:700}
+  .resource strong{font-size:15px;color:var(--text)}
+  .resource span{font-size:12.5px;color:var(--muted)}
+  .callout{
+    margin-top:22px;display:grid;grid-template-columns:1.1fr .9fr;gap:18px;
+    background:linear-gradient(120deg,rgba(31,111,235,.14),rgba(163,113,247,.10));
+    border:1px solid rgba(88,166,255,.28);border-radius:16px;padding:20px;
+  }
+  .callout h3{margin:0 0 6px;font-size:18px}
+  .callout p{margin:0;color:var(--muted);font-size:13.5px}
+  .callout pre{
+    margin:0;background:#070d18;border:1px solid var(--line);border-radius:10px;
+    padding:12px 14px;font-size:11.5px;line-height:1.7;overflow:auto;color:#c9d6e6;
+  }
+  .capstone-box{
+    display:grid;grid-template-columns:1.05fr .95fr;gap:22px;align-items:start;
+    background:linear-gradient(130deg,rgba(110,64,201,.20),rgba(31,111,235,.12) 50%,rgba(57,208,216,.10));
+    border:1px solid rgba(163,113,247,.35);border-radius:20px;padding:28px;
+  }
+  .capstone-box h3{margin:0 0 10px;font-size:28px;letter-spacing:-.02em}
+  .capstone-box p{color:var(--muted);margin:0 0 16px}
+  .capstone-list{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0;padding:0;list-style:none}
+  .capstone-list li{background:rgba(8,12,24,.5);border:1px solid var(--line);border-radius:9px;padding:8px 10px;font-size:12.5px;color:var(--text)}
+  .capstone-list li::before{content:"◆";color:var(--purple);margin-right:7px;font-size:10px}
+  .score{display:grid;gap:8px}
+  .score-row{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--muted);border-bottom:1px dashed var(--line);padding-bottom:7px}
+  .score-row b{color:var(--text)}
+  footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--muted);font-size:13px}
+  footer .wrap{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+  .kbd{font-family:"JetBrains Mono",monospace;font-size:11.5px;background:#0a1220;border:1px solid var(--line);border-radius:6px;padding:2px 6px;color:#c9d6e6}
+  @media (max-width:980px){
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .principles{grid-template-columns:repeat(2,1fr)}
+    .resources{grid-template-columns:repeat(2,1fr)}
+    .check-grid{grid-template-columns:1fr}
+    .callout,.capstone-box{grid-template-columns:1fr}
+  }
+  @media (max-width:720px){
+    .hero{padding-top:54px}
+    section{padding:52px 0}
+    .phase-grid,.principles,.resources{grid-template-columns:1fr}
+    .stats{grid-template-columns:1fr 1fr}
+    .capstone-list{grid-template-columns:1fr}
+    .stat b{font-size:24px}
+  }
+  @media print{
+    body{background:#fff;color:#111}
+    .bg,.nav,.hero-actions,.progress-actions{display:none!important}
+    .panel,.principle,.phase,.resource,.capstone-box{background:#fff!important;border-color:#ccc!important;box-shadow:none!important}
+    .section-head p,.principle p,.phase ul,.resource span,footer,.panel-note{color:#333!important}
+    a{color:#0645ad}
+  }
+</style>
+</head>
+<body>
+<div class="bg"></div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">SiFli Huangshan Pi · Learning Roadmap</div>
+    <h1>从第一性原理<br><span class="grad">到智能手表</span></h1>
+    <p class="lead">
+      不从背 API 开始，而是从「计算、存储、交互、并发、显示、能量」六个不变量出发，
+      用 12 周把一块黄山派开发板做成可演示、可测量、可复盘的智能手表原型。
+    </p>
+    <div class="hero-actions">
+      <a class="btn primary" href="#roadmap">看路线图 →</a>
+      <a class="btn" href="#checklist">开始打卡</a>
+      <a class="btn ghost" href="02-学习计划.md">详细计划</a>
+      <a class="btn ghost" href="03-资料库.md">资料库</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>12</b><span>周 · 标准模式</span></div>
+      <div class="stat"><b>7</b><span>个阶段 · P0–P6</span></div>
+      <div class="stat"><b>7</b><span>道验收门槛 · G0–G6</span></div>
+      <div class="stat"><b>1</b><span>毕业项目 · HSPI Watch</span></div>
+    </div>
+  </div>
+</header>
+
+<nav class="nav">
+  <div class="wrap">
+    <a href="#principles">第一性原理</a>
+    <a href="#roadmap">路线图</a>
+    <a href="#phases">阶段计划</a>
+    <a href="#timeline">时间线</a>
+    <a href="#checklist">进度清单</a>
+    <a href="#resources">资料入口</a>
+    <a href="#capstone">毕业项目</a>
+  </div>
+</nav>
+
+<main>
+  <section id="principles">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">First Principles · 六个不变量</div>
+        <h2>先理解“为什么”，再学“怎么做”</h2>
+        <p>芯片和 SDK 会变，但这些问题不会变。每个阶段都从一个不变量出发，落到一个可测量的实验。</p>
+      </div>
+      <div class="principles">
+        <div class="principle" style="--c:var(--blue)">
+          <div class="num">01</div><h3>计算</h3>
+          <div class="formula">状态 × 指令 × 时钟</div>
+          <p>CPU 每周期做有限的事；中断打断顺序；双核是分工与通信，不是简单的频率相加。</p>
+        </div>
+        <div class="principle" style="--c:var(--cyan)">
+          <div class="num">02</div><h3>存储</h3>
+          <div class="formula">容量 × 带宽 × 延迟</div>
+          <p>SRAM 快而小，PSRAM 大而慢，Flash 掉电保持。栈、堆、帧缓冲、音频缓冲要放对位置。</p>
+        </div>
+        <div class="principle" style="--c:var(--green)">
+          <div class="num">03</div><h3>交互</h3>
+          <div class="formula">物理量 ↔ 电信号 ↔ 协议</div>
+          <p>GPIO、ADC、PWM、I2C、SPI、QSPI、UART：本质都是时序、电平、地址、错误与重试。</p>
+        </div>
+        <div class="principle" style="--c:var(--orange)">
+          <div class="num">04</div><h3>并发</h3>
+          <div class="formula">中断 × 调度 × 同步</div>
+          <p>线程、优先级、队列、互斥量、临界区。并发 bug 的根源通常是共享数据与不可预测的时序。</p>
+        </div>
+        <div class="principle" style="--c:var(--purple)">
+          <div class="num">05</div><h3>显示与声音</h3>
+          <div class="formula">像素 × 帧率 / 采样 × 位深</div>
+          <p>显示的核心是带宽与局部刷新；声音的核心是时钟同步与缓冲管理。LVGL 只是工具，不是答案。</p>
+        </div>
+        <div class="principle" style="--c:var(--yellow)">
+          <div class="num">06</div><h3>能量与无线</h3>
+          <div class="formula">V × I × t / 射频 × 协议</div>
+          <p>续航是占空比设计：多长时间醒、醒多久、做什么。BLE 的“快”和“省”永远在 trade-off。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="roadmap">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Roadmap · 7 Stages</div>
+        <h2>一条主线，七个阶段，七道门槛</h2>
+        <p>每个阶段都有明确的产物与验收标准。G 门槛没过，不进入下一阶段。</p>
+      </div>
+      <div class="panel">
+        <img src="roadmap.svg" alt="黄山派 12 周学习路线图：P0 到 P6 以及毕业项目">
+        <p class="panel-note">
+          路线图的 Mermaid 源文件：<a href="roadmap.mmd">roadmap.mmd</a>；
+          如需在线编辑，可把源文件粘贴到 <a href="https://mermaid.live/" target="_blank" rel="noopener">Mermaid Live Editor</a>。
+          SVG 由本地脚本渲染，避免服务器缺少中文字体导致的排版问题。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="phases">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Phases · P0–P6</div>
+        <h2>每周做什么、做到什么程度</h2>
+        <p>下面的卡片是执行摘要；完整的目标、实验、资料与复盘模板在 <a href="02-学习计划.md">02-学习计划.md</a>。</p>
+      </div>
+      <div class="phase-grid">
+        <article class="phase" style="--c:var(--blue)">
+          <div class="phase-top"><span class="phase-code">P0</span><span class="phase-week">第 1 周</span></div>
+          <h3>看懂系统</h3>
+          <ul>
+            <li>板卡 / 芯片 / SDK 地图</li>
+            <li>工具链：CodeKit 或手动 install + export</li>
+            <li>hello_world → 烧录 → 1 Mbps 启动日志</li>
+          </ul>
+          <div class="gate"><span class="diamond">◆</span><span>G0 能独立构建、烧录、读日志</span></div>
+        </article>
+
+        <article class="phase" style="--c:var(--cyan)">
+          <div class="phase-top"><span class="phase-code">P1</span><span class="phase-week">第 2 周</span></div>
+          <h3>GPIO 与时间</h3>
+          <ul>
+            <li>WS2812 RGB LED：PWM + DMA</li>
+            <li>KEY1/KEY2 中断 + 去抖</li>
+            <li>RTC、软件定时器、响应时间测量</li>
+          </ul>
+          <div class="gate"><span class="diamond">◆</span><span>G1 按键稳定控制灯效，响应 &lt; 50 ms</span></div>
+        </article>
+
+        <article class="phase" style="--c:var(--green)">
+          <div class="phase-top"><span class="phase-code">P2</span><span class="phase-week">第 3–4 周</span></div>
+          <h3>总线与 RTOS</h3>
+          <ul>
+            <li>I2C1：IMU / 磁力计 / 光感</li>
+            <li>SPI1：TF 卡 + FATFS</li>
+            <li>线程 / 消息队列 / 互斥量 / CPU 占用</li>
+          </ul>
+          <div class="gate"><span class="diamond">◆</span><span>G2/G3 100 Hz 不掉样，TF 可读写，2 小时稳定</span></div>
+        </article>
+
+        <article class="phase" style="--c:var(--orange)">
+          <div class="phase-top"><span class="phase-code">P3</span><span class="phase-week">第 5–6 周</span></div>
+          <h3>显示与 LVGL</h3>
+          <ul>
+            <li>QSPI AMOLED：CO5300 + TE + DMA</li>
+            <li>LVGL 移植、局部刷新、FPS</li>
+            <li>390×450 表盘 + FT6146 触摸</li>
+          </ul>
+          <div class="gate"><span class="diamond">◆</span><span>G4/G5 表盘 ≥ 30 fps，触摸可靠</span></div>
+        </article>
+
+        <article class="phase" style="--c:var(--purple)">
+          <div class="phase-top"><span class="phase-code">P4</span><span class="phase-week">第 7–8 周</span></div>
+          <h3>音频与传感器融合</h3>
+          <ul>
+            <li>板载 MEMS MIC 录音 → WAV → DAC 回放</li>
+            <li>FFT、缓冲、延迟、爆音排查</li>
+            <li>IMU 计步、抬腕亮屏、磁力计罗盘</li>
+          </ul>
+          <div class="gate"><span class="diamond">◆</span><span>G6/G7 语音备忘录 + 计步/抬腕 demo</span></div>
+        </article>
+
+        <article class="phase" style="--c:var(--pink)">
+          <div class="phase-top"><span class="phase-code">P5</span><span class="phase-week">第 9–10 周</span></div>
+          <h3>BLE 与 OTA</h3>
+          <ul>
+            <li>GATT 服务、Notify、手机连接</li>
+            <li>ANCS/AMS 通知转发、绑定</li>
+            <li>DFU/OTA、分区、失败恢复</li>
+          </ul>
+          <div class="gate"><span class="diamond">◆</span><span>G8/G9 手机收发数据，OTA 成功</span></div>
+        </article>
+
+        <article class="phase" style="--c:var(--yellow)">
+          <div class="phase-top"><span class="phase-code">P6</span><span class="phase-week">第 11–12 周</span></div>
+          <h3>低功耗与产品化</h3>
+          <ul>
+            <li>PM / GUI PM / 唤醒源 / Tickless</li>
+            <li>电流表测 Active / Idle / Sleep</li>
+            <li>看门狗、日志、版本、稳定性</li>
+          </ul>
+          <div class="gate"><span class="diamond">◆</span><span>G10/G11 电流表 + 续航估算 + 30 分钟稳定</span></div>
+        </article>
+
+        <article class="phase capstone">
+          <div class="phase-top"><span class="phase-code">CAPSTONE</span><span class="phase-week">第 12 周 +</span></div>
+          <h3>HSPI Watch</h3>
+          <ul>
+            <li>表盘 · 传感器 · 语音 · BLE 通知 · 低功耗 · OTA</li>
+            <li>5 分钟演示 + 30 分钟稳定性 + 技术报告</li>
+          </ul>
+          <div class="gate"><span class="diamond">★</span><span>毕业验收：功能 40 + 稳定 20 + 性能 20 + 功耗 10 + 文档 10</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="timeline">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Timeline · 12 Weeks</div>
+        <h2>把 12 周放进日历</h2>
+        <p>示例起始日 2026-11-30，可整体平移。标准模式每周 8–10 小时。</p>
+      </div>
+      <div class="panel">
+        <img src="timeline.svg" alt="黄山派 12 周学习时间线甘特图">
+        <p class="panel-note">
+          甘特图源文件：<a href="timeline.mmd">timeline.mmd</a>。
+          速成模式 6 周（每周 18–20 h）；深度模式 20 周（每周 5–6 h）。
+        </p>
+      </div>
+      <table class="timeline-table">
+        <thead><tr><th>节奏</th><th>内容</th><th>时长</th></tr></thead>
+        <tbody>
+          <tr><td>周一晚</td><td>读原理 / 文档，写“预测卡”</td><td>1 h</td></tr>
+          <tr><td>周三晚</td><td>写代码 / 改例程，做最小实验</td><td>1.5 h</td></tr>
+          <tr><td>周六上午</td><td>主实验：接线、编译、烧录、调试</td><td>4 h</td></tr>
+          <tr><td>周日下午</td><td>测量、整理、写复盘、提交 Git</td><td>2 h</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="checklist">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Progress · Check Yourself</div>
+        <h2>进度清单：只勾选“已验证”的项</h2>
+        <p>勾选状态保存在浏览器本地（localStorage）。换浏览器/清缓存会重置，重要进度请同步到 <a href="checklist.md">checklist.md</a>。</p>
+      </div>
+      <div class="panel progress-panel">
+        <div class="progress-top">
+          <div><b id="pct">0%</b> <span id="count">0 / 0</span></div>
+          <div class="progress-actions">
+            <span class="panel-note" style="margin:0">每周复盘后再勾选</span>
+            <button class="small-btn" id="reset" type="button">重置</button>
+          </div>
+        </div>
+        <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+
+        <div class="check-grid">
+          <label class="check"><input type="checkbox" data-key="w1"><span class="box"></span><span class="txt"><strong>W1</strong>能独立构建 / 烧录 / 读 1 Mbps 日志</span></label>
+          <label class="check"><input type="checkbox" data-key="w2"><span class="box"></span><span class="txt"><strong>W2</strong>按键控制 RGB，响应 &lt; 50 ms</span></label>
+          <label class="check"><input type="checkbox" data-key="w3"><span class="box"></span><span class="txt"><strong>W3</strong>100 Hz 传感器采集 + TF 卡读写</span></label>
+          <label class="check"><input type="checkbox" data-key="w4"><span class="box"></span><span class="txt"><strong>W4</strong>三线程数据管道稳定 2 小时</span></label>
+          <label class="check"><input type="checkbox" data-key="w5"><span class="box"></span><span class="txt"><strong>W5</strong>QSPI AMOLED 点亮 + LVGL Hello</span></label>
+          <label class="check"><input type="checkbox" data-key="w6"><span class="box"></span><span class="txt"><strong>W6</strong>390×450 表盘 ≥ 30 fps + 触摸</span></label>
+          <label class="check"><input type="checkbox" data-key="w7"><span class="box"></span><span class="txt"><strong>W7</strong>录音 / 回放 + FFT 验证</span></label>
+          <label class="check"><input type="checkbox" data-key="w8"><span class="box"></span><span class="txt"><strong>W8</strong>计步 ±5% + 抬腕亮屏</span></label>
+          <label class="check"><input type="checkbox" data-key="w9"><span class="box"></span><span class="txt"><strong>W9</strong>BLE 手机收发数据 + LED 控制</span></label>
+          <label class="check"><input type="checkbox" data-key="w10"><span class="box"></span><span class="txt"><strong>W10</strong>ANCS 通知 + OTA 成功</span></label>
+          <label class="check"><input type="checkbox" data-key="w11"><span class="box"></span><span class="txt"><strong>W11</strong>电流表 + 续航估算</span></label>
+          <label class="check"><input type="checkbox" data-key="w12"><span class="box"></span><span class="txt"><strong>W12</strong>毕业 demo + 30 分钟稳定 + 报告</span></label>
+          <label class="check" style="grid-column:1/-1"><input type="checkbox" data-key="final"><span class="box"></span><span class="txt"><strong>FINAL</strong>5 分钟演示 · 代码仓库 · 技术报告 · 复盘</span></label>
+        </div>
+
+        <div class="callout">
+          <div>
+            <h3>AI 结对开发：CodeKit MCP 已连接</h3>
+            <p>让 AI 先读状态，再动手；每次只改一个变量，并给出预期结果和验证方法。烧录后必须自己看日志/现象。</p>
+          </div>
+          <pre>sifli_project_getState()
+sifli_build_compile()
+sifli_build_download()
+sifli_serial_connect({ port: "/dev/ttyUSB0", baudRate: 1000000 })
+sifli_serial_read({ maxEntries: 100 })</pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="resources">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Resources · Start Here</div>
+        <h2>最常用的资料入口</h2>
+        <p>完整清单、SDK 例程地图、PDF 与社区链接见 <a href="03-资料库.md">03-资料库.md</a>。</p>
+      </div>
+      <div class="resources">
+        <a class="resource" href="README.md"><span class="tag">Overview</span><strong>总览与导航</strong><span>文件夹说明、60 秒认识黄山派、12 周一览</span></a>
+        <a class="resource" href="01-第一性原理.md"><span class="tag">Why</span><strong>第一性原理</strong><span>六个不变量、七个必答问题、学习闭环</span></a>
+        <a class="resource" href="02-学习计划.md"><span class="tag">Plan</span><strong>12 周学习计划</strong><span>逐周目标、实验、验收、资料、复盘</span></a>
+        <a class="resource" href="04-硬件与软件地图.md"><span class="tag">Map</span><strong>硬件与软件地图</strong><span>电源树、引脚、启动链、构建/烧录/日志</span></a>
+        <a class="resource" href="05-项目库.md"><span class="tag">Build</span><strong>项目库</strong><span>毕业项目、迷你项目、评分标准</span></a>
+        <a class="resource" href="checklist.md"><span class="tag">Track</span><strong>可打印清单</strong><span>阶段验收、每周习惯、毕业签字</span></a>
+        <a class="resource" href="https://wiki.lckfb.com/zh-hans/hspi-sf32lb52/lckfb-hspi-sf32lb52/index.html" target="_blank" rel="noopener"><span class="tag">Board</span><strong>立创黄山派教程</strong><span>环境、GPIO、I2C、LVGL、watch UI、小智 AI</span></a>
+        <a class="resource" href="https://docs.sifli.com/projects/sdk/latest/sf32lb52x/index.html" target="_blank" rel="noopener"><span class="tag">SDK</span><strong>SiFli SDK 文档</strong><span>快速入门、HAL、驱动、中间件、API</span></a>
+        <a class="resource" href="https://github.com/OpenSiFli/SiFli-SDK" target="_blank" rel="noopener"><span class="tag">Code</span><strong>GitHub · OpenSiFli</strong><span>SDK 源码、issue、版本更新</span></a>
+        <a class="resource" href="https://wiki.sifli.com/board/sf32lb52x/SF32LB52-%E9%BB%84%E5%B1%B1%E6%B4%BE.html" target="_blank" rel="noopener"><span class="tag">Board</span><strong>SiFli Wiki 黄山派</strong><span>官方板卡指南、引脚、电源、屏幕</span></a>
+        <a class="resource" href="https://docs.lvgl.io/" target="_blank" rel="noopener"><span class="tag">GUI</span><strong>LVGL 文档</strong><span>对象树、样式、动画、事件、移植</span></a>
+        <a class="resource" href="https://www.rt-thread.org/document/site/" target="_blank" rel="noopener"><span class="tag">RTOS</span><strong>RT-Thread 文档</strong><span>线程、IPC、设备框架、时钟</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="capstone">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Capstone · HSPI Watch</div>
+        <h2>毕业项目：把能力拼成产品</h2>
+        <p>不是“功能堆叠”，而是用一条完整链路证明你理解系统。</p>
+      </div>
+      <div class="capstone-box">
+        <div>
+          <h3>HSPI Watch</h3>
+          <p>表盘 · 传感器 · 语音 · BLE 通知 · 低功耗 · OTA。5 分钟演示，30 分钟稳定运行，一份技术报告。</p>
+          <ul class="capstone-list">
+            <li>390×450 表盘 ≥ 30 fps</li>
+            <li>IMU 计步 + 抬腕亮屏</li>
+            <li>录音 / 回放 / WAV 导出</li>
+            <li>BLE 通知 + 手机控制</li>
+            <li>电流剖面 + 续航估算</li>
+            <li>OTA 升级 + 失败恢复</li>
+          </ul>
+        </div>
+        <div class="score">
+          <div class="score-row"><span>功能完整度</span><b>40</b></div>
+          <div class="score-row"><span>稳定性</span><b>20</b></div>
+          <div class="score-row"><span>性能</span><b>20</b></div>
+          <div class="score-row"><span>功耗</span><b>10</b></div>
+          <div class="score-row"><span>文档与复盘</span><b>10</b></div>
+          <div class="score-row" style="border-bottom:0"><span>总分</span><b>100</b></div>
+          <p style="margin-top:8px;font-size:12.5px">详细里程碑、演示脚本与项目清单见 <a href="05-项目库.md">05-项目库.md</a>。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>思澈黄山派 · 第一性原理学习计划 · <span class="kbd">v1.0</span> · 2026-11</div>
+    <div>资料以官方文档与实物版本为准 · 生成：<span class="kbd">scripts/render_roadmaps.py</span></div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var KEY = "hspi-learning-progress-v1";
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('input[type="checkbox"][data-key]'));
+  var bar = document.getElementById("bar");
+  var pct = document.getElementById("pct");
+  var count = document.getElementById("count");
+  var reset = document.getElementById("reset");
+
+  function load() {
+    try { return JSON.parse(localStorage.getItem(KEY) || "{}"); }
+    catch (e) { return {}; }
+  }
+
+  function save() {
+    var data = {};
+    boxes.forEach(function (b) { if (b.checked) data[b.dataset.key] = 1; });
+    try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) {}
+    update();
+  }
+
+  function update() {
+    var done = boxes.filter(function (b) { return b.checked; }).length;
+    var value = boxes.length ? Math.round(done / boxes.length * 100) : 0;
+    if (bar) bar.style.width = value + "%";
+    if (pct) pct.textContent = value + "%";
+    if (count) count.textContent = done + " / " + boxes.length;
+  }
+
+  var saved = load();
+  boxes.forEach(function (b) {
+    b.checked = !!saved[b.dataset.key];
+    b.addEventListener("change", save);
+  });
+
+  if (reset) {
+    reset.addEventListener("click", function () {
+      if (!window.confirm("确定清空本页所有进度勾选？")) return;
+      boxes.forEach(function (b) { b.checked = false; });
+      try { localStorage.removeItem(KEY); } catch (e) {}
+      update();
+    });
+  }
+
+  update();
+})();
+</script>
+</body>
+</html>
