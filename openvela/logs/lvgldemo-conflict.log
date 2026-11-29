@@ -1,0 +1,29 @@
+# command: lvgldemo widgets
+SFBL
+ABCDADC calibration data missing, use defaults
+
+ADC calibration ratio=1068 offset=822
+
+ADC /dev/adc0 init done, ret=0
+
+INFO: LSM6DS3 test device registered as /dev/lsm6dsl0, INT=31
+
+WARN: skip HAL_FLASH_Init during XIP bringup, NOR write/erase disabled
+
+INFO: NOR MTD registered at /dev/config0 (offset=2464 blocks=1024)
+
+vapp [8:100]
+
+NuttShell (NSH)
+nsh> [LVGL] [User]	(3.475, +3475)	 check_stack_size: tid: 8, Stack size : 130936 lv_nuttx_entry.c:283
+
+[LVGL] [User]	(3.478, +3)	 lv_nuttx_lcd_create: lcd /dev/lcd0 opening lv_nuttx_lcd.c:77
+
+[LVGL] [User]	(3.480, +2)	 lv_nuttx_lcd_create: lcd /dev/lcd0 open success lv_nuttx_lcd.c:84
+
+
+# ---- command output ----
+lvgldemo widgets
+[LVGL] [Error]	(9.622, +6110)	 lvgldemo_main: LVGL already initialized! aborting. lvgldemo.c:123
+
+nsh> 

@@ -32,7 +32,8 @@ permalink: sifli-learn/readme
 | `资料/` | 芯片/模组/用户手册 PDF 本地副本（已纳入 Git） |
 | `scripts/fetch_docs.sh` | 重新下载官方 PDF |
 | `progress/` | 按日期存档的学习进度与复盘 |
-| `openvela/` | OpenVela 工作区笔记、构建/烧录/串口脚本 |
+| `openvela/` | OpenVela 工作区笔记、构建/烧录/串口脚本、自建应用 |
+| `openvela/apps/` | NuttX 自建应用源码（`hspi_demo`）与同步脚本 |
 | `openvela-repowiki/` | 板级 BSP 的 Repowise 索引、32 页代码 Wiki、查询手册 |
 | `hardware/` | 硬件系统图、完整引脚表、电源树、官方资料下载入口 |
 
@@ -45,6 +46,7 @@ permalink: sifli-learn/readme
 - **2026-11-29 · OpenVela O1（部分）**：`/dev`、`fb`、ADC、RTC、LVGL、`ostest` 多数子系统通过；按键用户态事件与 I2C 用户态扫描待查。详见 [progress/2026-11-29-OpenVela-O1外设自检.md](progress/2026-11-29-OpenVela-O1外设自检.md)。
 - **2026-11-29 · 进度总览**：O0 闭环，O1 部分通过，O2 未开始；下一步是 O1 收尾 + `hspi_demo`。详见 [progress/2026-11-29-OpenVela学习进度总览.md](progress/2026-11-29-OpenVela学习进度总览.md)。
 - **2026-11-29 · RepoWiki**：用 Repowise 建立板级 BSP 索引，导出 32 页 Markdown 代码 Wiki，并接入 OpenCode MCP。入口见 [openvela-repowiki/README.md](openvela-repowiki/README.md)。
+- **2026-11-29 · OpenVela O2 起步**：`hspi_demo` 跑通（ADC + 按键 + POSIX 消息队列 + NSH 命令）；`ostest` 300 秒完整通过。详见 [progress/2026-11-29-OpenVela-O2-hspi_demo.md](progress/2026-11-29-OpenVela-O2-hspi_demo.md)。
 
 ## 硬件资源
 

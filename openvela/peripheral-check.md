@@ -4,7 +4,7 @@ permalink: openvela/peripheral-check
 
 # O1 板级外设自检记录（黄山派 / openvela）
 
-> **状态**：部分通过（2026-11-29）  
+> **状态**：基本通过（2026-11-29；仅按键待电池复测、`lvgldemo` 待配置变体）  
 > **工作区**：`/home/sf/openvela` · 分支 `dev-ai-contest-2026`  
 > **证据来源**：串口实测 + 板级源码 + 核心板原理图 V1.2  
 > **相关记录**：[../progress/2026-11-29-OpenVela-O1外设自检.md](../progress/2026-11-29-OpenVela-O1外设自检.md)
@@ -33,8 +33,8 @@ permalink: openvela/peripheral-check
 | PSRAM | — | `free` | 用户堆 8,677,672 B | ✅ |
 | AMOLED CO5300 | `/dev/lcd0`、`/dev/fb0` | `fb` | 390×450、16 bpp、fblen 351000、stride 780 | ✅ |
 | 触摸 FT6146 | `/dev/input0` | `vapp` / `lvgldemo` | 节点存在，官方 demo 可启动；触摸坐标未单独量化 | ⚠️ |
-| 按键 | `/dev/buttons` | `buttons` | 只注册 KEY2（PA43），mask `0x01`；按下未捕获事件 | ⚠️ |
-| ADC0 | `/dev/adc0` | `adc -n 1` | channel 5 = 3326 | ✅ |
+| 按键 | `/dev/buttons` | `buttons` / `hspi_demo` | 只注册 KEY2（PA43），mask `0x01`；按 KEY2 时 PA43 原始电平仍为 0，疑似未接电池/VBAT 未建立 | ⚠️ |
+| ADC0 | `/dev/adc0` | `adc -n 1` | channel 5 = 3326；`hspi_demo` 连续采样正常 | ✅ |
 | RTC | `/dev/rtc0` | `date` | 1970-01-01 00:00:11，在走时，未校时 | ✅ |
 | 看门狗 | `/dev/watchdog0` | — | 节点存在，未做超时实验 | ⚠️ |
 | 硬件定时器 | `/dev/timer0` | — | 节点存在，未做精度实验 | ⚠️ |
@@ -43,7 +43,8 @@ permalink: openvela/peripheral-check
 | I2C 总线 | `/dev/i2c0`、`/dev/i2c1` | `i2c bus` | Bus 0 / 1 都存在 | ✅ |
 | I2C 器件扫描 | — | `i2c dev -b 1 ...` | `0x29`、`0x30`、`0x49`、`0x6a` 均 ACK（不加 `-z`） | ✅ |
 | LSM6DS3 | `/dev/lsm6dsl0` | `lsm6dsl_reader` | 连续加速度/陀螺仪/温度数据 | ✅ |
-| `ostest` | — | `ostest` | 约 120 s，未见失败；`nxevent` 处超时 | ⚠️ |
+| `ostest` | — | `ostest` | 300 s 完整跑完，`Exiting with status 0` | ✅ |
+| `lvgldemo widgets` | `/dev/fb0` | `lvgldemo widgets` | `LVGL already initialized`（默认 `vapp` 占用），需关闭 `CONFIG_QUICKAPP_VAPP` 的变体 | ⚠️ |
 
 ---
 
@@ -154,9 +155,21 @@ i2ctool: get: Transfer failed: 1
 
 但 `i2c dev` 能 ACK、内核驱动能读 `WHO_AM_I`、`lsm6dsl_reader` 有数据。说明这是**用户态寄存器读取与内核驱动/工具事务的兼容问题**，不是器件不存在。传感器数据以 `/dev/lsm6dsl0` 为准。
 
-### 3.6 `ostest` 不是失败，是被超时打断
+### 3.6 `ostest` 完整通过（300 秒）
 
-上次 `ostest` 跑到 `nxevent` 时被 120 秒超时中断，之前未见失败。下一步用更长超时完整跑一次，并保留完整日志；不要把它记成“通过”或“失败”。
+上次 120 秒超时只是时间不够；用 `capture_nsh.py --duration 300` 重跑后：
+
+```text
+Final memory usage:
+arena      846928   846928
+uordblks    e7128    e8090
+fordblks   75f800   75e898
+
+ostest_main: Exiting with status 0
+```
+
+`nxevent test` 也完成，未看到失败。结论：**`ostest` 完整通过**。日志在
+[`logs/ostest-300s.log`](logs/ostest-300s.log)。
 
 ### 3.7 传感器读数实测
 
@@ -169,6 +182,17 @@ time:976  x:461 y:-31 z:-823 m_x:1400  m_y:-2030  m_z:630  temp:24
 ```
 
 数据连续、随姿态变化，说明 **LSM6DS3 驱动 + I2C2 + GS_3V3 使能** 这条链路是通的。该示例是死循环，`Ctrl-C` 退出。
+
+### 3.8 `lvgldemo` 与 `vapp` 冲突
+
+```text
+nsh> lvgldemo widgets
+[LVGL] [Error] lvgldemo_main: LVGL already initialized! aborting.
+```
+
+默认 `nsh` 配置启动 `vapp`，它已经初始化 LVGL；`lvgldemo` 不能再初始化一次。  
+要单独验收 `lvgldemo`，需要构建 `CONFIG_QUICKAPP_VAPP=n` + `CONFIG_EXAMPLES_LVGLDEMO=y` 的变体。  
+当前触摸/LVGL 链路以 `vapp` 启动日志为准，自有表盘在 O3 的 `apps/hspi_watch` 里接。
 
 ---
 
@@ -201,10 +225,10 @@ python3 openvela/serial_nsh.py --port /dev/ttyUSB0 \
 
 ## 5. 下一步（O1 收尾）
 
-- [ ] 确认 KEY2 的 VBAT 供电，按住 1–2 秒，`buttons` 能打印 pressed/released。
-- [ ] 若仍无事件，在 `hspi_demo` 里直接读 PA43，区分“GPIO 电平问题”与“buttons 驱动问题”。
+- [ ] 接电池后确认 KEY2 的 VBAT 供电，按住 1–2 秒，`hspi_demo` 输出 `[raw] PA43=1`。
+- [x] 在 `hspi_demo` 里直接读 PA34/PA43，确认当前原始电平为 0，区分了“GPIO/VBAT 问题”和“buttons 驱动问题”。
 - [x] `i2c dev -b 1` 确认 `0x29`、`0x30`、`0x49`、`0x6a` 四个地址 ACK。
 - [x] `lsm6dsl_reader` 确认加速度/陀螺仪/温度有连续数据。
-- [ ] 用 ≥300 秒超时完整跑 `ostest`，保存日志。
-- [ ] 跑 `lvgldemo widgets`，单独确认触摸坐标和点击。
-- [ ] 把按键/ostest/LVGL 结果回填本文件，再决定 O1 是否通过。
+- [x] 用 300 秒超时完整跑 `ostest`，`Exiting with status 0`。
+- [ ] 用 `CONFIG_QUICKAPP_VAPP=n` 变体跑 `lvgldemo widgets`，单独确认触摸坐标和点击。
+- [ ] 接电池后回填按键结果，再决定 O1 是否完全通过。

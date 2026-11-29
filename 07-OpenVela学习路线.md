@@ -10,7 +10,7 @@ permalink: 07-open-vela-学习路线
 > **前置条件**：完成现有计划的 P0（能编译、烧录、看串口日志）；没完成就先补 1 周 P0。  
 > **目标**：在黄山派上完成一个可演示的 **OpenVela Watch**：NSH 启动、板级外设自检、NuttX 应用、LVGL 表盘、传感器/电源数据，连接/音频按官方支持度选做。
 >
-> **当前进度（2026-11-29）**：O0 已通过，O1 部分通过，O2 未开始。  
+> **当前进度（2026-11-29）**：O0 已通过，O1 基本通过（按键待电池复测），O2 MVP 已起步。  
 > 现状、缺口和两周冲刺见 [progress/2026-11-29-OpenVela学习进度总览.md](progress/2026-11-29-OpenVela学习进度总览.md)；O1 逐项证据见 [openvela/peripheral-check.md](openvela/peripheral-check.md)；板级代码索引见 [openvela-repowiki/README.md](openvela-repowiki/README.md)。
 
 ---
@@ -246,6 +246,10 @@ nsh> ostest
 # O2｜第 3–4 周：NuttX 应用与并发
 
 **目标**：写一个自己的 C 应用，注册到 NSH，能读设备节点并用任务/同步机制工作。
+
+> **2026-11-29 已起步**：`openvela/apps/hspi_demo` 跑通（ADC 线程 + 按键线程 + POSIX
+> 消息队列 + NSH 命令）。接下来补 2 小时稳定性、`ps`/`free` 对比和接电池后的按键复测。
+> 详见 `../progress/2026-11-29-OpenVela-O2-hspi_demo.md`。
 
 ### 读（3 h）
 

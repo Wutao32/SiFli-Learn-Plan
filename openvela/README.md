@@ -4,7 +4,7 @@ permalink: openvela/readme
 
 # OpenVela 工作区（黄山派）
 
-> **状态**：O0 已通过，O1 部分通过（2026-11-29）。  
+> **状态**：O0 已通过，O1 基本通过（按键待电池复测），O2 MVP 已起步（2026-11-29）。  
 > 工作区：`/home/sf/openvela`（约 36 GB，`dev-ai-contest-2026` 分支）。  
 > 路线图：`../07-OpenVela学习路线.md`；O1 证据与下一步：`peripheral-check.md`；  
 > 板级代码 Wiki：`../openvela-repowiki/README.md`（Repowise，32 页）。
@@ -25,8 +25,8 @@ permalink: openvela/readme
 | 构建 | `./build.sh ... --cmake -j8` ✅ |
 | 镜像 | `cmake_out/lckfb_huangshan_pi_nsh/nuttx.bin` |
 | 镜像大小 | 6.3 MB |
-| Flash 占用 | 6,512,332 B / 16 MB（38.82%） |
-| SRAM 占用 | 219,128 B / 512 KB（41.80%） |
+| Flash 占用 | 6,513,984 B / 16 MB（38.83%） |
+| SRAM 占用 | 219,200 B / 512 KB（41.81%） |
 | 烧录 | `sftool` @ `460800`，100% + 校验 ✅ |
 | NSH | ✅ `nsh>` |
 | PSRAM | ✅ `free` 显示 8,677,672 B 用户堆 |
@@ -194,6 +194,13 @@ python3 openvela/serial_nsh.py --settle 6 --delay 6 \
   --commands "i2c dev -b 1 0x29 0x30"
 ```
 
+长命令（`ostest`、`hspi_demo 7200`）用定时捕获：
+
+```bash
+python3 openvela/capture_nsh.py --duration 300 \
+  --output /tmp/ostest.log --command "ostest"
+```
+
 环境变量：
 
 | 变量 | 默认 |
@@ -240,11 +247,12 @@ python3 ~/SiFli-Wiki/黄山派学习计划/openvela/serial_nsh.py --port /dev/tt
 - [x] `fb` 显示测试：390×450、16 bpp、fblen 351000
 - [x] `adc -n 1`：channel 5 = 3326
 - [x] `date`：1970-01-01 00:00:11（RTC 在走，未校时）
-- [ ] `ostest`（部分）：约 120 秒，stdio/libc/FPU/任务/队列/互斥/信号/定时器/调度未见失败；在 `nxevent` 处超时中断，待 ≥300 秒完整跑
-- [ ] `buttons`：驱动加载，mask `0x01`（PA43_KEY2），物理按下未捕获到用户态事件
+- [x] `ostest`：300 秒完整跑完，`Exiting with status 0`，无 `nerrors`
+- [ ] `buttons`：驱动加载，mask `0x01`（PA43_KEY2）；`hspi_demo` 直接读 PA43 仍为 0，首要嫌疑是未接电池/VBAT 未建立
 - [x] `i2c dev`：去掉 `-z` 后确认 `0x29`、`0x30`、`0x49`、`0x6A` 四个地址
 - [x] `lsm6dsl_reader`：连续输出加速度/陀螺仪/温度
-- [ ] 写一个最小 NSH 应用
+- [ ] `lvgldemo widgets`：与默认 `vapp` 冲突（LVGL already initialized），需 `CONFIG_QUICKAPP_VAPP=n` 变体
+- [x] 写一个最小 NSH 应用：`hspi_demo`（ADC + buttons + mqueue）
 
 > 完整记录：`../progress/2026-11-29-OpenVela-O1外设自检.md`；逐项证据与下一步：
 > `peripheral-check.md`。
@@ -272,6 +280,46 @@ lsm6dsl_reader           # 连续加速度/陀螺仪/温度
 注意：用户态 `i2c get` 在该总线上会返回 `00` 或 `Transfer failed`，
 但驱动启动时的 `WHO_AM_I` 检查和 `lsm6dsl_reader` 都正常。传感器数据以
 `/dev/lsm6dsl0` 为准。
+
+### 5.2 O2 起步：hspi_demo
+
+源码在 `apps/hspi_demo/`（学习仓库），构建副本在
+`/home/sf/openvela/apps/examples/hspi_demo`。
+
+功能：
+
+- 一个线程每 500 ms 读 `/dev/adc0`；
+- 一个线程 poll `/dev/buttons`，并直接读 PA34/PA43 原始电平；
+- 用 POSIX 消息队列把样本送到打印任务；
+- 注册为 NSH 命令 `hspi_demo [seconds]`。
+
+实测：
+
+```text
+nsh> hspi_demo 10
+hspi_demo: start, 10 seconds
+[btn] state=0x00000000
+[raw] PA34=0
+[raw] PA43=0
+[adc] channel=5 value=3325
+...
+hspi_demo: done
+```
+
+- ADC 连续输出正常；
+- 按键原始电平在按 KEY2/KEY1 时仍为 0，指向 VBAT/电池问题；
+- 构建后镜像 Flash 6,513,984 B（38.83%），SRAM 219,200 B（41.81%）。
+
+同步/构建：
+
+```bash
+./openvela/apps/sync-hspi-demo.sh
+cd /home/sf/openvela
+./build.sh vendor/sifli/boards/sf32lb52/lckfb_huangshan_pi/configs/nsh --cmake -j8
+```
+
+> 注意：`hspi_demo` 目前是**最小 MVP**，2 小时稳定性还没跑；下一步接电池复测按键，
+> 再做 2 小时 `ps`/`free` 对比。
 
 > 备注：本次 `uname -a` 显示 `arm nsh`，不是板级 README 示例里的
 > `arm lckfb_huangshan_pi`；这是配置/版本字符串差异，设备节点、8 MB PSRAM、

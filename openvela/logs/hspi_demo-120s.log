@@ -1,0 +1,201 @@
+# command: hspi_demo 120
+SFBL
+ABCDADC calibration data missing, use defaults
+
+ADC calibration ratio=1068 offset=822
+
+ADC /dev/adc0 init done, ret=0
+
+INFO: LSM6DS3 test device registered as /dev/lsm6dsl0, INT=31
+
+WARN: skip HAL_FLASH_Init during XIP bringup, NOR write/erase disabled
+
+INFO: NOR MTD registered at /dev/config0 (offset=2464 blocks=1024)
+
+vapp [8:100]
+
+NuttShell (NSH)
+nsh> [LVGL] [User]	(3.473, +3473)	 check_stack_size: tid: 8, Stack size : 130936 lv_nuttx_entry.c:283
+
+[LVGL] [User]	(3.476, +3)	 lv_nuttx_lcd_create: lcd /dev/lcd0 opening lv_nuttx_lcd.c:77
+
+[LVGL] [User]	(3.479, +3)	 lv_nuttx_lcd_create: lcd /dev/lcd0 open success lv_nuttx_lcd.c:84
+
+[LVGL] [User]	(3.491, +12)	 lv_nuttx_touchscreen_create: touchscreen /dev/input0 opening lv_nuttx_touchscreen.c:79
+
+[LVGL] [User]	(3.494, +3)	 lv_nuttx_touchscreen_create: touchscreen /dev/input0 open success, maxpoint 1 lv_nuttx_touchscreen.c:98
+
+[LVGL] [Warn]	(3.496, +2)	 lv_init: lv_init: already initialized lv_init.c:150
+
+[LVGL] [User]	(3.497, +1)	 font_manager_set_base_path: /etc/data//font font_manager.c:165
+
+[LVGL] [User]	(3.505, +8)	 lv_nuttx_uv_fb_init: lvgl fb loop start OK lv_nuttx_libuv.c:424
+
+[LVGL] [User]	(3.507, +2)	 lv_nuttx_uv_input_init: lvgl input loop start OK lv_nuttx_libuv.c:490
+
+L] [User]	(3.508, +1)	 lv_nuttx_uv_uinput_init: skip uv uinput 
+# ---- command output ----
+hspi_demo 120
+hspi_demo: start, 120 seconds
+[btn] state=0x00000000
+[raw] PA34=0
+[raw] PA43=0
+[adc] channel=5 value=3323
+[adc] channel=5 value=3323
+[adc] channel=5 value=3323
+[adc] channel=5 value=3324
+[adc] channel=5 value=3324
+[adc] channel=5 value=3324
+[adc] channel=5 value=3323
+[adc] channel=5 value=3323
+[adc] channel=5 value=3324
+[adc] channel=5 value=3324
+[adc] channel=5 value=3324
+[adc] channel=5 value=3324
+[adc] channel=5 value=3324
+[adc] channel=5 value=3324
+[adc] channel=5 value=3324
+[adc] channel=5 value=3324
+[adc] channel=5 value=3324
+[adc] channel=5 value=3324
+[adc] channel=5 value=3324
+[adc] channel=5 value=3324
+[adc] channel=5 value=3324
+[adc] channel=5 value=3324
+[adc] channel=5 value=3325
+[adc] channel=5 value=3325
+[adc] channel=5 value=3324
+[adc] channel=5 value=3324
+[adc] channel=5 value=3324
+[adc] channel=5 value=3324
+[adc] channel=5 value=3324
+[adc] channel=5 value=3323
+[adc] channel=5 value=3324
+[adc] channel=5 value=3324
+[adc] channel=5 value=3325
+[adc] channel=5 value=3324
+[adc] channel=5 value=3324
+[adc] channel=5 value=3324
+[adc] channel=5 value=3325
+[adc] channel=5 value=3325
+[adc] channel=5 value=3324
+[adc] channel=5 value=3325
+[adc] channel=5 value=3324
+[adc] channel=5 value=3325
+[adc] channel=5 value=3324
+[adc] channel=5 value=3325
+[adc] channel=5 value=3324
+[adc] channel=5 value=3325
+[adc] channel=5 value=3325
+[adc] channel=5 value=3324
+[adc] channel=5 value=3324
+[adc] channel=5 value=3324
+[adc] channel=5 value=3325
+[adc] channel=5 value=3325
+[adc] channel=5 value=3324
+[adc] channel=5 value=3325
+[adc] channel=5 value=3325
+[adc] channel=5 value=3324
+[adc] channel=5 value=3325
+[adc] channel=5 value=3325
+[adc] channel=5 value=3325
+[adc] channel=5 value=3325
+[adc] channel=5 value=3325
+[adc] channel=5 value=3325
+[adc] channel=5 value=3325
+[adc] channel=5 value=3325
+[adc] channel=5 value=3325
+[adc] channel=5 value=3325
+[adc] channel=5 value=3324
+[adc] channel=5 value=3324
+[adc] channel=5 value=3325
+[adc] channel=5 value=3324
+[adc] channel=5 value=3325
+[adc] channel=5 value=3325
+[adc] channel=5 value=3325
+[adc] channel=5 value=3325
+[adc] channel=5 value=3324
+[adc] channel=5 value=3325
+[adc] channel=5 value=3324
+[adc] channel=5 value=3325
+[adc] channel=5 value=3324
+[adc] channel=5 value=3325
+[adc] channel=5 value=3325
+[adc] channel=5 value=3325
+[adc] channel=5 value=3325
+[adc] channel=5 value=3324
+[adc] channel=5 value=3325
+[adc] channel=5 value=3325
+[adc] channel=5 value=3325
+[adc] channel=5 value=3325
+[adc] channel=5 value=3324
+[adc] channel=5 value=3325
+[adc] channel=5 value=3324
+[adc] channel=5 value=3325
+[adc] channel=5 value=3324
+[adc] channel=5 value=3324
+[adc] channel=5 value=3325
+[adc] channel=5 value=3325
+[adc] channel=5 value=3324
+[adc] channel=5 value=3325
+[adc] channel=5 value=3324
+[adc] channel=5 value=3324
+[adc] channel=5 value=3325
+[adc] channel=5 value=3325
+[adc] channel=5 value=3325
+[adc] channel=5 value=3325
+[adc] channel=5 value=3325
+[adc] channel=5 value=3325
+[adc] channel=5 value=3324
+[adc] channel=5 value=3325
+[adc] channel=5 value=3325
+[adc] channel=5 value=3324
+[adc] channel=5 value=3324
+[adc] channel=5 value=3325
+[adc] channel=5 value=3324
+[adc] channel=5 value=3325
+[adc] channel=5 value=3324
+[adc] channel=5 value=3325
+[adc] channel=5 value=3325
+[adc] channel=5 value=3324
+[adc] channel=5 value=3325
+[adc] channel=5 value=3325
+[adc] channel=5 value=3325
+[adc] channel=5 value=3324
+[adc] channel=5 value=3324
+[adc] channel=5 value=3325
+[adc] channel=5 value=3325
+[adc] channel=5 value=3325
+[adc] channel=5 value=3325
+[adc] channel=5 value=3325
+[adc] channel=5 value=3325
+[adc] channel=5 value=3325
+[adc] channel=5 value=3325
+[adc] channel=5 value=3324
+[adc] channel=5 value=3325
+[adc] channel=5 value=3324
+[adc] channel=5 value=3325
+[adc] channel=5 value=3325
+[adc] channel=5 value=3325
+[adc] channel=5 value=3325
+[adc] channel=5 value=3325
+[adc] channel=5 value=3325
+[adc] channel=5 value=3325
+[adc] channel=5 value=3325
+[adc] channel=5 value=3325
+[adc] channel=5 value=3325
+[adc] channel=5 value=3325
+[adc] channel=5 value=3325
+[adc] channel=5 value=3325
+[adc] channel=5 value=3324
+[adc] channel=5 value=3325
+[adc] channel=5 value=3325
+[adc] channel=5 value=3325
+[adc] channel=5 value=3324
+[adc] channel=5 value=3325
+[adc] channel=5 value=3325
+[adc] channel=5 value=3325
+[adc] channel=5 value=3324
+[adc] channel=5 value=3325
+hspi_demo: done
+nsh> 
