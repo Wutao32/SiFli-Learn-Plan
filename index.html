@@ -194,6 +194,7 @@
   .callout pre{
     margin:0;background:#070d18;border:1px solid var(--line);border-radius:10px;
     padding:12px 14px;font-size:11.5px;line-height:1.7;overflow:auto;color:#c9d6e6;
+    white-space:pre-wrap;overflow-wrap:anywhere;
   }
   .capstone-box{
     display:grid;grid-template-columns:1.05fr .95fr;gap:22px;align-items:start;
@@ -248,8 +249,9 @@
     </p>
     <div class="hero-actions">
       <a class="btn primary" href="#roadmap">看路线图 →</a>
+      <a class="btn" href="#openvela">OpenVela 路线</a>
       <a class="btn" href="#checklist">开始打卡</a>
-      <a class="btn ghost" href="02-学习计划.md">详细计划</a>
+      <a class="btn ghost" href="07-OpenVela学习路线.md">迁移计划</a>
       <a class="btn ghost" href="03-资料库.md">资料库</a>
     </div>
     <div class="stats">
@@ -267,6 +269,7 @@
     <a href="#roadmap">路线图</a>
     <a href="#phases">阶段计划</a>
     <a href="#timeline">时间线</a>
+    <a href="#openvela">OpenVela</a>
     <a href="#checklist">进度清单</a>
     <a href="#resources">资料入口</a>
     <a href="#capstone">毕业项目</a>
@@ -458,6 +461,84 @@
     </div>
   </section>
 
+  <section id="openvela">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">OpenVela · NuttX · Migration</div>
+        <h2>继续学习：从 RT-Thread 到 openvela</h2>
+        <p>
+          官方已在 <code>dev-ai-contest-2026</code> 分支提供黄山派板级适配。
+          这条路线不是从零开始，而是把已有的硬件、C、LVGL 和调试能力迁移到 NuttX / openvela。
+        </p>
+      </div>
+      <div class="panel">
+        <img src="openvela-roadmap.svg" alt="黄山派 openvela 10 周学习路线图">
+        <p class="panel-note">
+          板级路径：<code>vendor/sifli/boards/sf32lb52/lckfb_huangshan_pi</code>；
+          仅 <code>dev-ai-contest-2026</code> 分支可编译。详细计划见
+          <a href="07-OpenVela学习路线.md">07-OpenVela学习路线.md</a>。
+        </p>
+      </div>
+      <div class="panel" style="margin-top:16px">
+        <img src="openvela-timeline.svg" alt="黄山派 openvela 10 周学习时间线">
+        <p class="panel-note">
+          标准 10 周 × 8–10 h；速成 6 周；深度 14 周。
+          音频 / BLE / PM 在默认板级 README 中未列入，按“先验证、再承诺”处理。
+        </p>
+      </div>
+
+      <div class="principles" style="margin-top:24px">
+        <div class="principle" style="--c:var(--green)">
+          <div class="num">KEEP</div><h3>可以直接复用</h3>
+          <div class="formula">硬件 × C × LVGL × 调试</div>
+          <p>电源树、引脚、屏幕/触摸、传感器、Git、测量方法都不变。你已有的 P0–P4 经验不会浪费。</p>
+        </div>
+        <div class="principle" style="--c:var(--blue)">
+          <div class="num">LEARN</div><h3>需要重新学</h3>
+          <div class="formula">NuttX VFS × CMake × NSH</div>
+          <p>任务/pthread、信号量、消息队列、<code>/dev/*</code>、<code>read/write/ioctl</code>、<code>repo</code>/manifest、<code>nsh&gt;</code>。</p>
+        </div>
+        <div class="principle" style="--c:var(--orange)">
+          <div class="num">VERIFY</div><h3>需要先验证</h3>
+          <div class="formula">音频 × BLE × PM × OTA</div>
+          <p>默认板级 README 只列出显示/触摸/按键/ADC/RTC/WDT/TIM/NOR/USB/UART。其余模块先查分支和 <code>/dev</code> 节点。</p>
+        </div>
+      </div>
+
+      <table class="timeline-table">
+        <thead><tr><th>阶段</th><th>周</th><th>目标</th><th>门槛</th></tr></thead>
+        <tbody>
+          <tr><td>O0</td><td>第 1 周</td><td>工作区、构建、烧录、NSH</td><td>G-O0 <code>nsh&gt;</code> + <code>uname -a</code> + 8 MB PSRAM</td></tr>
+          <tr><td>O1</td><td>第 2 周</td><td>板级外设与 VFS</td><td>G-O1 所有 <code>/dev</code> 节点可用</td></tr>
+          <tr><td>O2</td><td>第 3–4 周</td><td>NuttX 应用与并发</td><td>G-O2 应用从 NSH 启动，2 小时稳定</td></tr>
+          <tr><td>O3</td><td>第 5–6 周</td><td>显示、触摸与 LVGL</td><td>G-O3 表盘 ≥ 30 fps</td></tr>
+          <tr><td>O4</td><td>第 7 周</td><td>传感器、电源与多媒体</td><td>G-O4 传感器数据 + 功耗表</td></tr>
+          <tr><td>O5</td><td>第 8 周</td><td>连接、应用框架与 AI</td><td>G-O5 一个 demo，或明确支持缺口</td></tr>
+          <tr><td>O6</td><td>第 9–10 周</td><td>产品化与毕业项目</td><td>G-O6 5 分钟演示 + 30 分钟稳定</td></tr>
+        </tbody>
+      </table>
+
+      <div class="callout">
+        <div>
+          <h3>支持现状：先跑通 O0，再决定是否全面切换</h3>
+          <p>
+            黄山派适配目前在 <code>dev-ai-contest-2026</code> 分支，不是 <code>trunk</code> 稳定主线。
+            建议 openvela 学 OS/UI，SiFli SDK 继续保硬件/音频/BLE；两条路线并行，等上游补齐后再切换。
+          </p>
+        </div>
+        <pre>./build.sh \
+  vendor/sifli/boards/sf32lb52/lckfb_huangshan_pi/configs/nsh \
+  --cmake -j8
+
+sftool -c SF32LB52 -p /dev/ttyUSB0 -b 1000000 \
+  --before default_reset --after soft_reset \
+  write_flash cmake_out/lckfb_huangshan_pi/nuttx.bin@0x12010000
+
+picocom -b 1000000 --noreset --lower-rts --lower-dtr /dev/ttyUSB0</pre>
+      </div>
+    </div>
+  </section>
+
   <section id="checklist">
     <div class="wrap">
       <div class="section-head">
@@ -517,6 +598,7 @@ sifli_serial_read({ maxEntries: 100 })</pre>
         <a class="resource" href="README.md"><span class="tag">Overview</span><strong>总览与导航</strong><span>文件夹说明、60 秒认识黄山派、12 周一览</span></a>
         <a class="resource" href="01-第一性原理.md"><span class="tag">Why</span><strong>第一性原理</strong><span>六个不变量、七个必答问题、学习闭环</span></a>
         <a class="resource" href="02-学习计划.md"><span class="tag">Plan</span><strong>12 周学习计划</strong><span>逐周目标、实验、验收、资料、复盘</span></a>
+        <a class="resource" href="07-OpenVela学习路线.md"><span class="tag">OpenVela</span><strong>OpenVela 迁移路线</strong><span>NuttX / NSH / CMake / 10 周</span></a>
         <a class="resource" href="04-硬件与软件地图.md"><span class="tag">Map</span><strong>硬件与软件地图</strong><span>电源树、引脚、启动链、构建/烧录/日志</span></a>
         <a class="resource" href="05-项目库.md"><span class="tag">Build</span><strong>项目库</strong><span>毕业项目、迷你项目、评分标准</span></a>
         <a class="resource" href="checklist.md"><span class="tag">Track</span><strong>可打印清单</strong><span>阶段验收、每周习惯、毕业签字</span></a>

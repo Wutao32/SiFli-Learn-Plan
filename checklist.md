@@ -1,3 +1,7 @@
+---
+permalink: sifli-learn/checklist
+---
+
 # 进度清单
 
 > 规则：**只有实际演示/测量通过，才允许勾选。**  
@@ -202,3 +206,18 @@
 | 功耗（10） |  |  |
 | 文档与复盘（10） |  |  |
 | **总分** |  |  |
+
+---
+
+## OpenVela 迁移路线（可选）
+
+> 详见 `07-OpenVela学习路线.md`。只有在 O0 跑通后，再决定是否全面切换。
+
+- [ ] G-O0：`nsh>` 启动，`uname -a` 显示 `lckfb_huangshan_pi`，`free` 看到 8 MB PSRAM
+- [ ] G-O1：`/dev` 外设自检全部通过
+- [ ] G-O2：自己的 NuttX 应用从 NSH 启动，2 小时稳定
+- [ ] G-O3：390×450 LVGL 表盘 ≥ 30 fps，触摸可用
+- [ ] G-O4：IMU/光感/电池真实数据 + 功耗表；音频支持度有结论
+- [ ] G-O5：一个 BLE/quickapp/AI demo，或明确的支持缺口
+- [ ] G-O6：OpenVela Watch 5 分钟演示 + 30 分钟稳定 + 可复现构建
+- [ ] 保存 `manifest-pinned.xml`，锁定 `dev-ai-contest-2026` 分支

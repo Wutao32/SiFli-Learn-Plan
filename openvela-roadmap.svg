@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 1080 1620" role="img" aria-label="黄山派 openvela 学习路线图">
+
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#080c18"/>
+      <stop offset="0.55" stop-color="#0b1020"/>
+      <stop offset="1" stop-color="#0d1526"/>
+    </linearGradient>
+    <linearGradient id="spine" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#58a6ff"/>
+      <stop offset="0.35" stop-color="#39d0d8"/>
+      <stop offset="0.6" stop-color="#f0883e"/>
+      <stop offset="0.82" stop-color="#a371f7"/>
+      <stop offset="1" stop-color="#e3b341"/>
+    </linearGradient>
+    <linearGradient id="cap" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6e40c9"/>
+      <stop offset="0.55" stop-color="#1f6feb"/>
+      <stop offset="1" stop-color="#39d0d8"/>
+    </linearGradient>
+    <linearGradient id="heroGlow" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#58a6ff" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#a371f7" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1e293b" stroke-width="1"/>
+    </pattern>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#000000" flood-opacity="0.35"/>
+    </filter>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="40"/>
+    </filter>
+  </defs>
+
+
+  <rect width="1080" height="1620" fill="url(#bg)"/>
+  <rect width="1080" height="1620" fill="url(#grid)" opacity="0.35"/>
+  <circle cx="1000" cy="40" r="220" fill="url(#heroGlow)" filter="url(#soft)"/>
+
+
+  <text x="80" y="62" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="13" letter-spacing="3" fill="#39d0d8">OPENVELA · NUTTX · HUANGSHAN PI</text>
+  <text x="80" y="116" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="42" font-weight="800" fill="#e6edf3">从 RT-Thread 到 openvela</text>
+  <text x="80" y="150" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="17" fill="#9aa7b8">10 周 · 7 个阶段 · 7 道门槛 · 1 个 OpenVela Watch</text>
+  <g transform="translate(780, 52)">
+    <rect width="220" height="40" rx="20" fill="#0f172a" stroke="#243044"/>
+    <circle cx="22" cy="20" r="5" fill="#3fb950"/>
+    <text x="38" y="26" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="14" fill="#e6edf3">dev-ai-contest-2026</text>
+  </g>
+
+<text x="80" y="176" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="14" font-weight="600" fill="#9aa7b8" text-anchor="start" opacity="1.0">迁移的六个关键词</text>
+<g><rect x="80" y="186" width="152" height="52" rx="12" fill="#0f172a" stroke="#58a6ff" stroke-opacity="0.55"/><circle cx="98" cy="204" r="4" fill="#58a6ff"/><text x="110" y="209" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="15" font-weight="700" fill="#e6edf3" text-anchor="start" opacity="1.0">NuttX</text><text x="94" y="228" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="11" font-weight="400" fill="#9aa7b8" text-anchor="start" opacity="1.0">任务 × VFS × POSIX</text></g>
+<g><rect x="244" y="186" width="152" height="52" rx="12" fill="#0f172a" stroke="#39d0d8" stroke-opacity="0.55"/><circle cx="262" cy="204" r="4" fill="#39d0d8"/><text x="274" y="209" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="15" font-weight="700" fill="#e6edf3" text-anchor="start" opacity="1.0">repo</text><text x="258" y="228" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="11" font-weight="400" fill="#9aa7b8" text-anchor="start" opacity="1.0">manifest × 多仓库</text></g>
+<g><rect x="408" y="186" width="152" height="52" rx="12" fill="#0f172a" stroke="#3fb950" stroke-opacity="0.55"/><circle cx="426" cy="204" r="4" fill="#3fb950"/><text x="438" y="209" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="15" font-weight="700" fill="#e6edf3" text-anchor="start" opacity="1.0">CMake</text><text x="422" y="228" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="11" font-weight="400" fill="#9aa7b8" text-anchor="start" opacity="1.0">Kconfig × Ninja</text></g>
+<g><rect x="572" y="186" width="152" height="52" rx="12" fill="#0f172a" stroke="#f0883e" stroke-opacity="0.55"/><circle cx="590" cy="204" r="4" fill="#f0883e"/><text x="602" y="209" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="15" font-weight="700" fill="#e6edf3" text-anchor="start" opacity="1.0">NSH</text><text x="586" y="228" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="11" font-weight="400" fill="#9aa7b8" text-anchor="start" opacity="1.0">nsh&gt; 命令与自检</text></g>
+<g><rect x="736" y="186" width="152" height="52" rx="12" fill="#0f172a" stroke="#a371f7" stroke-opacity="0.55"/><circle cx="754" cy="204" r="4" fill="#a371f7"/><text x="766" y="209" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="15" font-weight="700" fill="#e6edf3" text-anchor="start" opacity="1.0">BSP</text><text x="750" y="228" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="11" font-weight="400" fill="#9aa7b8" text-anchor="start" opacity="1.0">co5300 × ft6146</text></g>
+<g><rect x="900" y="186" width="152" height="52" rx="12" fill="#0f172a" stroke="#e3b341" stroke-opacity="0.55"/><circle cx="918" cy="204" r="4" fill="#e3b341"/><text x="930" y="209" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="15" font-weight="700" fill="#e6edf3" text-anchor="start" opacity="1.0">边界</text><text x="914" y="228" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="11" font-weight="400" fill="#9aa7b8" text-anchor="start" opacity="1.0">音频/BLE/PM 待验证</text></g>
+<line x1="120" y1="286" x2="120" y2="1520" stroke="url(#spine)" stroke-width="4" stroke-linecap="round"/>
+<circle cx="120" cy="325" r="24" fill="#0b1020" stroke="#58a6ff" stroke-width="3"/><text x="120" y="330" font-family="'JetBrains Mono','Cascadia Code','SFMono-Regular',Consolas,monospace" font-size="13" font-weight="800" fill="#58a6ff" text-anchor="middle" opacity="1.0">O0</text>
+<line x1="144" y1="325" x2="184" y2="325" stroke="#58a6ff" stroke-opacity="0.35" stroke-width="2"/>
+<g filter="url(#shadow)"><rect x="184" y="262" width="816" height="126" rx="16" fill="#111827" stroke="#58a6ff" stroke-opacity="0.45"/><rect x="184" y="262" width="6" height="126" rx="3" fill="#58a6ff"/></g>
+<text x="210" y="290" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="22" font-weight="800" fill="#e6edf3" text-anchor="start" opacity="1.0">O0 · 迁移认知与环境</text>
+<text x="976" y="290" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="14" font-weight="700" fill="#58a6ff" text-anchor="end" opacity="1.0">第 1 周</text>
+<text x="210" y="318" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="15" font-weight="400" fill="#9aa7b8" text-anchor="start" opacity="1.0">openvela / NuttX 架构 · repo/manifest</text>
+<text x="210" y="340" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="15" font-weight="400" fill="#9aa7b8" text-anchor="start" opacity="1.0">构建 · 烧录 · 进入 NSH</text>
+<rect x="210" y="348" width="764" height="28" rx="14" fill="#3fb950" fill-opacity="0.10" stroke="#3fb950" stroke-opacity="0.35"/>
+<text x="226" y="367" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="11" font-weight="700" fill="#3fb950" text-anchor="start" opacity="1.0">◆</text>
+<text x="242" y="367" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="13" font-weight="600" fill="#b7f0c0" text-anchor="start" opacity="1.0">G-O0  nsh&gt; · uname -a · free 看到 8 MB PSRAM</text>
+<circle cx="120" cy="483" r="24" fill="#0b1020" stroke="#39d0d8" stroke-width="3"/><text x="120" y="488" font-family="'JetBrains Mono','Cascadia Code','SFMono-Regular',Consolas,monospace" font-size="13" font-weight="800" fill="#39d0d8" text-anchor="middle" opacity="1.0">O1</text>
+<line x1="144" y1="483" x2="184" y2="483" stroke="#39d0d8" stroke-opacity="0.35" stroke-width="2"/>
+<g filter="url(#shadow)"><rect x="184" y="420" width="816" height="126" rx="16" fill="#111827" stroke="#39d0d8" stroke-opacity="0.45"/><rect x="184" y="420" width="6" height="126" rx="3" fill="#39d0d8"/></g>
+<text x="210" y="448" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="22" font-weight="800" fill="#e6edf3" text-anchor="start" opacity="1.0">O1 · 板级外设与 VFS</text>
+<text x="976" y="448" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="14" font-weight="700" fill="#39d0d8" text-anchor="end" opacity="1.0">第 2 周</text>
+<text x="210" y="476" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="15" font-weight="400" fill="#9aa7b8" text-anchor="start" opacity="1.0">/dev/* · fb · buttons · i2c · adc</text>
+<text x="210" y="498" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="15" font-weight="400" fill="#9aa7b8" text-anchor="start" opacity="1.0">用 NSH 逐项验证硬件</text>
+<rect x="210" y="506" width="764" height="28" rx="14" fill="#3fb950" fill-opacity="0.10" stroke="#3fb950" stroke-opacity="0.35"/>
+<text x="226" y="525" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="11" font-weight="700" fill="#3fb950" text-anchor="start" opacity="1.0">◆</text>
+<text x="242" y="525" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="13" font-weight="600" fill="#b7f0c0" text-anchor="start" opacity="1.0">G-O1  所有 /dev 节点可用，外设自检通过</text>
+<circle cx="120" cy="641" r="24" fill="#0b1020" stroke="#3fb950" stroke-width="3"/><text x="120" y="646" font-family="'JetBrains Mono','Cascadia Code','SFMono-Regular',Consolas,monospace" font-size="13" font-weight="800" fill="#3fb950" text-anchor="middle" opacity="1.0">O2</text>
+<line x1="144" y1="641" x2="184" y2="641" stroke="#3fb950" stroke-opacity="0.35" stroke-width="2"/>
+<g filter="url(#shadow)"><rect x="184" y="578" width="816" height="126" rx="16" fill="#111827" stroke="#3fb950" stroke-opacity="0.45"/><rect x="184" y="578" width="6" height="126" rx="3" fill="#3fb950"/></g>
+<text x="210" y="606" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="22" font-weight="800" fill="#e6edf3" text-anchor="start" opacity="1.0">O2 · NuttX 应用与并发</text>
+<text x="976" y="606" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="14" font-weight="700" fill="#3fb950" text-anchor="end" opacity="1.0">第 3–4 周</text>
+<text x="210" y="634" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="15" font-weight="400" fill="#9aa7b8" text-anchor="start" opacity="1.0">task / pthread · sem / queue</text>
+<text x="210" y="656" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="15" font-weight="400" fill="#9aa7b8" text-anchor="start" opacity="1.0">VFS · NSH builtin · CMake app</text>
+<rect x="210" y="664" width="764" height="28" rx="14" fill="#3fb950" fill-opacity="0.10" stroke="#3fb950" stroke-opacity="0.35"/>
+<text x="226" y="683" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="11" font-weight="700" fill="#3fb950" text-anchor="start" opacity="1.0">◆</text>
+<text x="242" y="683" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="13" font-weight="600" fill="#b7f0c0" text-anchor="start" opacity="1.0">G-O2  应用从 NSH 启动，2 小时稳定</text>
+<circle cx="120" cy="799" r="24" fill="#0b1020" stroke="#f0883e" stroke-width="3"/><text x="120" y="804" font-family="'JetBrains Mono','Cascadia Code','SFMono-Regular',Consolas,monospace" font-size="13" font-weight="800" fill="#f0883e" text-anchor="middle" opacity="1.0">O3</text>
+<line x1="144" y1="799" x2="184" y2="799" stroke="#f0883e" stroke-opacity="0.35" stroke-width="2"/>
+<g filter="url(#shadow)"><rect x="184" y="736" width="816" height="126" rx="16" fill="#111827" stroke="#f0883e" stroke-opacity="0.45"/><rect x="184" y="736" width="6" height="126" rx="3" fill="#f0883e"/></g>
+<text x="210" y="764" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="22" font-weight="800" fill="#e6edf3" text-anchor="start" opacity="1.0">O3 · 显示、触摸与 LVGL</text>
+<text x="976" y="764" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="14" font-weight="700" fill="#f0883e" text-anchor="end" opacity="1.0">第 5–6 周</text>
+<text x="210" y="792" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="15" font-weight="400" fill="#9aa7b8" text-anchor="start" opacity="1.0">CO5300 · FT6146 · framebuffer</text>
+<text x="210" y="814" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="15" font-weight="400" fill="#9aa7b8" text-anchor="start" opacity="1.0">390×450 表盘 · 触摸交互</text>
+<rect x="210" y="822" width="764" height="28" rx="14" fill="#3fb950" fill-opacity="0.10" stroke="#3fb950" stroke-opacity="0.35"/>
+<text x="226" y="841" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="11" font-weight="700" fill="#3fb950" text-anchor="start" opacity="1.0">◆</text>
+<text x="242" y="841" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="13" font-weight="600" fill="#b7f0c0" text-anchor="start" opacity="1.0">G-O3  表盘 ≥ 30 fps，触摸可用</text>
+<circle cx="120" cy="957" r="24" fill="#0b1020" stroke="#a371f7" stroke-width="3"/><text x="120" y="962" font-family="'JetBrains Mono','Cascadia Code','SFMono-Regular',Consolas,monospace" font-size="13" font-weight="800" fill="#a371f7" text-anchor="middle" opacity="1.0">O4</text>
+<line x1="144" y1="957" x2="184" y2="957" stroke="#a371f7" stroke-opacity="0.35" stroke-width="2"/>
+<g filter="url(#shadow)"><rect x="184" y="894" width="816" height="126" rx="16" fill="#111827" stroke="#a371f7" stroke-opacity="0.45"/><rect x="184" y="894" width="6" height="126" rx="3" fill="#a371f7"/></g>
+<text x="210" y="922" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="22" font-weight="800" fill="#e6edf3" text-anchor="start" opacity="1.0">O4 · 传感器、电源与多媒体</text>
+<text x="976" y="922" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="14" font-weight="700" fill="#a371f7" text-anchor="end" opacity="1.0">第 7 周</text>
+<text x="210" y="950" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="15" font-weight="400" fill="#9aa7b8" text-anchor="start" opacity="1.0">IMU / 磁力 / 光感 · 电池</text>
+<text x="210" y="972" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="15" font-weight="400" fill="#9aa7b8" text-anchor="start" opacity="1.0">音频支持待确认（feature 分支）</text>
+<rect x="210" y="980" width="764" height="28" rx="14" fill="#3fb950" fill-opacity="0.10" stroke="#3fb950" stroke-opacity="0.35"/>
+<text x="226" y="999" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="11" font-weight="700" fill="#3fb950" text-anchor="start" opacity="1.0">◆</text>
+<text x="242" y="999" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="13" font-weight="600" fill="#b7f0c0" text-anchor="start" opacity="1.0">G-O4  传感器数据 + 功耗表；音频可选</text>
+<circle cx="120" cy="1115" r="24" fill="#0b1020" stroke="#f778ba" stroke-width="3"/><text x="120" y="1120" font-family="'JetBrains Mono','Cascadia Code','SFMono-Regular',Consolas,monospace" font-size="13" font-weight="800" fill="#f778ba" text-anchor="middle" opacity="1.0">O5</text>
+<line x1="144" y1="1115" x2="184" y2="1115" stroke="#f778ba" stroke-opacity="0.35" stroke-width="2"/>
+<g filter="url(#shadow)"><rect x="184" y="1052" width="816" height="126" rx="16" fill="#111827" stroke="#f778ba" stroke-opacity="0.45"/><rect x="184" y="1052" width="6" height="126" rx="3" fill="#f778ba"/></g>
+<text x="210" y="1080" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="22" font-weight="800" fill="#e6edf3" text-anchor="start" opacity="1.0">O5 · 连接、应用框架与 AI</text>
+<text x="976" y="1080" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="14" font-weight="700" fill="#f778ba" text-anchor="end" opacity="1.0">第 8 周</text>
+<text x="210" y="1108" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="15" font-weight="400" fill="#9aa7b8" text-anchor="start" opacity="1.0">BLE / quickapp / AI（按支持度选做）</text>
+<text x="210" y="1130" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="15" font-weight="400" fill="#9aa7b8" text-anchor="start" opacity="1.0">输出支持矩阵与决策</text>
+<rect x="210" y="1138" width="764" height="28" rx="14" fill="#3fb950" fill-opacity="0.10" stroke="#3fb950" stroke-opacity="0.35"/>
+<text x="226" y="1157" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="11" font-weight="700" fill="#3fb950" text-anchor="start" opacity="1.0">◆</text>
+<text x="242" y="1157" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="13" font-weight="600" fill="#b7f0c0" text-anchor="start" opacity="1.0">G-O5  一个 demo，或明确的支持缺口</text>
+<circle cx="120" cy="1273" r="24" fill="#0b1020" stroke="#e3b341" stroke-width="3"/><text x="120" y="1278" font-family="'JetBrains Mono','Cascadia Code','SFMono-Regular',Consolas,monospace" font-size="13" font-weight="800" fill="#e3b341" text-anchor="middle" opacity="1.0">O6</text>
+<line x1="144" y1="1273" x2="184" y2="1273" stroke="#e3b341" stroke-opacity="0.35" stroke-width="2"/>
+<g filter="url(#shadow)"><rect x="184" y="1210" width="816" height="126" rx="16" fill="#111827" stroke="#e3b341" stroke-opacity="0.45"/><rect x="184" y="1210" width="6" height="126" rx="3" fill="#e3b341"/></g>
+<text x="210" y="1238" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="22" font-weight="800" fill="#e6edf3" text-anchor="start" opacity="1.0">O6 · 产品化与毕业项目</text>
+<text x="976" y="1238" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="14" font-weight="700" fill="#e3b341" text-anchor="end" opacity="1.0">第 9–10 周</text>
+<text x="210" y="1266" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="15" font-weight="400" fill="#9aa7b8" text-anchor="start" opacity="1.0">OpenVela Watch · 性能 / 功耗 / 稳定</text>
+<text x="210" y="1288" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="15" font-weight="400" fill="#9aa7b8" text-anchor="start" opacity="1.0">可复现构建 · 演示 · 复盘</text>
+<rect x="210" y="1296" width="764" height="28" rx="14" fill="#3fb950" fill-opacity="0.10" stroke="#3fb950" stroke-opacity="0.35"/>
+<text x="226" y="1315" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="11" font-weight="700" fill="#3fb950" text-anchor="start" opacity="1.0">◆</text>
+<text x="242" y="1315" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="13" font-weight="600" fill="#b7f0c0" text-anchor="start" opacity="1.0">G-O6  5 分钟演示 + 30 分钟稳定 + 可复现</text>
+<circle cx="120" cy="1438" r="28" fill="#0b1020" stroke="url(#cap)" stroke-width="3"/><text x="120" y="1443" font-family="'JetBrains Mono','Cascadia Code','SFMono-Regular',Consolas,monospace" font-size="13" font-weight="800" fill="#d2a8ff" text-anchor="middle" opacity="1.0">CAP</text>
+<line x1="148" y1="1438" x2="184" y2="1438" stroke="#a371f7" stroke-opacity="0.5" stroke-width="2"/>
+<g filter="url(#shadow)"><rect x="184" y="1368" width="816" height="154" rx="18" fill="#111827" stroke="url(#cap)" stroke-width="2"/><rect x="184" y="1368" width="6" height="154" rx="3" fill="url(#cap)"/></g>
+<text x="210" y="1398" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="24" font-weight="800" fill="#e6edf3" text-anchor="start" opacity="1.0">毕业项目 · OpenVela Watch</text>
+<text x="976" y="1398" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="14" font-weight="700" fill="#a371f7" text-anchor="end" opacity="1.0">10 周 +</text>
+<text x="210" y="1428" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="15" font-weight="400" fill="#9aa7b8" text-anchor="start" opacity="1.0">表盘 · 传感器 · 电源</text>
+<text x="210" y="1450" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="15" font-weight="400" fill="#9aa7b8" text-anchor="start" opacity="1.0">连接 / 音频 / AI（按支持度选做）</text>
+<rect x="210" y="1472" width="764" height="30" rx="15" fill="#a371f7" fill-opacity="0.12" stroke="#a371f7" stroke-opacity="0.45"/>
+<text x="226" y="1492" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="12" font-weight="700" fill="#d2a8ff" text-anchor="start" opacity="1.0">★</text>
+<text x="242" y="1492" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="13" font-weight="600" fill="#e2d0ff" text-anchor="start" opacity="1.0">产出：代码仓库 · 支持矩阵 · 5 分钟演示 · 技术报告 · 复盘</text>
+<rect x="80" y="1550" width="920" height="44" rx="12" fill="#0f172a" stroke="#243044"/>
+<text x="104" y="1577" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="13" font-weight="700" fill="#39d0d8" text-anchor="start" opacity="1.0">学习闭环</text>
+<text x="184" y="1577" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="14" font-weight="600" fill="#e6edf3" text-anchor="start" opacity="1.0">构建  →  启动  →  验证  →  复盘</text>
+<text x="968" y="1577" font-family="'Noto Sans CJK SC','Source Han Sans SC','Microsoft YaHei','PingFang SC','WenQuanYi Micro Hei',sans-serif" font-size="12" font-weight="400" fill="#9aa7b8" text-anchor="end" opacity="1.0">锁分支：dev-ai-contest-2026</text>
+</svg>

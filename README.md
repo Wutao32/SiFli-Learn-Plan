@@ -20,6 +20,7 @@ permalink: sifli-learn/readme
 | `03-资料库.md` | 官方文档、SDK 例程、PDF、工具、社区，按阶段整理 |
 | `04-硬件与软件地图.md` | 板卡资源、引脚、电源树、启动链、构建/烧录/日志 |
 | `05-项目库.md` | 毕业项目、迷你项目、评分标准 |
+| `07-OpenVela学习路线.md` | 从 RT-Thread 迁移到 openvela / NuttX 的 10 周路线 |
 | `checklist.md` | 可打印的进度清单 |
 | `logs/模板.md` | 每周复盘模板 |
 | `roadmap.mmd` / `roadmap.svg` | 学习路线图（Mermaid 源文件 + 本地渲染 SVG） |
@@ -148,14 +149,36 @@ permalink: sifli-learn/readme
 
 ---
 
+## OpenVela 迁移路线（新增）
+
+思澈已在 openvela 的 `dev-ai-contest-2026` 分支提供黄山派板级适配：
+
+- 板级路径：`vendor/sifli/boards/sf32lb52/lckfb_huangshan_pi`
+- 推荐 config：`.../configs/nsh`
+- 启动架构：SFBL + 平面 XIP，镜像烧到 `0x12010000`
+- 默认支持：AMOLED、触摸、按键、ADC、RTC、WDT、TIM、NOR、USB CDC、UART
+- 需验证：音频、BLE、PM、OTA
+
+**10 周路线**：O0 环境与 NSH → O1 板级/VFS → O2 NuttX 应用 → O3 LVGL 表盘 → O4 传感器/电源 → O5 连接/框架/AI → O6 产品化。  
+完整目标、命令、验收与风险见 [07-OpenVela学习路线.md](07-OpenVela学习路线.md)。
+
+![OpenVela 学习路线图](openvela-roadmap.svg)
+
+![OpenVela 10 周时间线](openvela-timeline.svg)
+
+> 建议：openvela 学 OS/UI，SiFli SDK 继续保硬件/音频/BLE；两条路线并行，等上游补齐后再全面切换。
+
+---
+
 ## 怎么使用
 
 1. **先读** `01-第一性原理.md`，在纸上写下你已知/未知的部分。
 2. **按周执行** `02-学习计划.md`，每完成一项就在 `checklist.md` 勾选。
 3. **查资料** 用 `03-资料库.md`；**查硬件/软件细节** 用 `04-硬件与软件地图.md`。
 4. **做项目** 从 `05-项目库.md` 选；毕业项目建议做「HSPI Watch」。
-5. **每周复盘** 复制 `logs/模板.md` 为 `logs/week-01.md`，记录预测、实验、数据、解释。
-6. **看可视化** 打开 `index.html`，勾选进度，形成正反馈。
+5. **迁移 openvela** 读 `07-OpenVela学习路线.md`，先跑通 O0（构建、烧录、NSH）。
+6. **每周复盘** 复制 `logs/模板.md` 为 `logs/week-01.md`，记录预测、实验、数据、解释。
+7. **看可视化** 打开 `index.html`，勾选进度，形成正反馈。
 
 ---
 
