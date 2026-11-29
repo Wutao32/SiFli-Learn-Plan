@@ -159,6 +159,15 @@ CH340 的 RTS 直连复位。用 `pyserial`/串口工具打开端口会复位一
 > 也可以使用板级 README 推荐的：
 > `picocom -b 1000000 --noreset --lower-rts --lower-dtr /dev/ttyUSB0`
 
+### 2.6 系统没有 `make`
+
+本机未安装 `make`；openvela 的 **CMake + Ninja** 构建路径不依赖它。
+请始终使用 `--cmake`（脚本已固定）。如果以后要用 make 构建：
+
+```bash
+sudo apt install build-essential
+```
+
 ---
 
 ## 3. 可复现脚本
