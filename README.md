@@ -48,6 +48,7 @@ permalink: sifli-learn/readme
 ![黄山派硬件系统图](hardware/overview.svg)
 
 - 交互式硬件页：[hardware/index.html](hardware/index.html)
+- 原理图页索引：[hardware/schematic.md](hardware/schematic.md)（V1.2，9 页，含第 1–8 页 PNG）
 - 完整引脚表：[pinmap.csv](hardware/pinmap.csv)（120 行：模组 68 + 30p 30 + 22p 22）
 - 官方资料下载：立创黄山派教程 / [下载中心](https://wiki.lckfb.com/zh-hans/hspi-sf32lb52/download-center.html) / [百度网盘（提取码 `ew73`）](https://pan.baidu.com/s/1vZOxqFtBuWrd3VZKQWHyVw?pwd=ew73)
 - 资源清单：[hardware/resources.md](hardware/resources.md)

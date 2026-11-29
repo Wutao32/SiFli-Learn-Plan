@@ -39,14 +39,20 @@ permalink: hardware/resources
 | 立创硬件文档 | <https://wiki.lckfb.com/zh-hans/hspi-sf32lb52/hardware/board.html> | 在线 |
 | 原理图 / PCB / BOM | <https://oshwhub.com/li-chuang-kai-fa-ban/li-chuang-huang-shan-pai-sf32lb52-kai-fa-ban-v1-2> | 在线 |
 | 官方资料包 | 百度网盘，提取码 `ew73` | 在线 |
+| **黄山派核心板原理图 V1.2** | `../资料/SCH_黄山派核心板_SCH_V1.2_2026-11-29.pdf` | 本地 ✅ |
 | 原理图/PCB 检查清单 | <https://downloads.sifli.com/hardware/files/documentation/SF32LB52%20Schematic%26PCB%20checklist_V1.0_20260121.xlsx> | 在线 |
 
-### 版本提示
+### 版本提示（按 V1.2 原理图核对）
 
-- 仓库板卡文档标注 **V1.0.0**；立创开源硬件页面为 **V1.2**。接线以实物丝印和对应版本原理图为准。
-- 充电 IC 在不同文档中记录为 **SY6103** 或 **AW32001**。
+- 仓库板卡文档标注 **V1.0.0**；立创开源硬件页面和本次下载的原理图为 **V1.2**。接线以实物丝印和对应版本原理图为准。
+- **充电 IC**：V1.2 原理图实际为 **AW32001ECSR**（兼容 MP2662 / ETA4662 / SGM41562 / AW32001E / SY6105）；板卡指南里的 **SY6103** 与 V1.2 不一致。
+- **OVP**：V1.2 为 **LP5305AQVF**，标注兼容 **SY5320-DBFRS**。
+- **RGB LED**：V1.2 为 **WS2812B-2020**；板卡指南写 SK6812MINI-HS。两者都是单线 RGB LED，时序/协议需按实际器件确认。
+- **蓝牙版本**：模组规格书 V0.2 写双模蓝牙 **5.3**；当前 52x 选型表/板卡资料写 **6.3**，属于文档版本差异。
 - PA01 在不同配置中可能是 **TFT 背光 PWM** 或 **AMOLED VADD_EN**。
 - 22p FPC 第 14 脚丝印为 **PB05**，与 **PA05** 是同一物理网络。
+
+> 原理图页索引与逐页核对：`schematic.md`（第 1–8 页 PNG 在 `schematic/`）。
 
 ---
 
@@ -59,7 +65,9 @@ permalink: hardware/resources
 | SF32LB52x 产品简介（PB5201） | `../资料/SF32LB52x-产品简介.pdf` |
 | SF32LB52x 芯片技术规格书（DS5201 V2.5.3） | `../资料/SF32LB52x-芯片技术规格书.pdf` |
 | SF32LB52-MOD-1 模组规格书（DS5203 V0.3） | `../资料/SF32LB52-MOD-1-模组规格书.pdf` |
+| SF32LB52-MOD-1 模组规格书（DS5203 V0.2，下载原文件） | `../资料/DS5203-SF32LB52-MOD-1技术规格书+V0p2.pdf` |
 | SF32LB52x 用户手册（UM5201 V0.8.8） | `../资料/SF32LB52x-用户手册.pdf` |
+| SF32LB52x 用户手册（UM5201 V0.8.5，下载原文件） | `../资料/UM5201-SF32LB52x-用户手册 V0p8p5.pdf` |
 
 ### 在线
 
@@ -103,8 +111,10 @@ permalink: hardware/resources
 
 | 文件 | 说明 |
 | --- | --- |
-| `index.html` | 可交互硬件页 |
+| `index.html` | 可交互硬件页（含原理图页签） |
 | `overview.svg` | 系统级连接图 |
+| `schematic.md` | 核心板原理图 V1.2 页索引与关键核对 |
+| `schematic/` | 原理图第 1–8 页 PNG（180 DPI） |
 | `pinmap.csv` | 120 行引脚表 |
 | `pinmap.md` | Markdown 引脚表 |
 | `../04-硬件与软件地图.md` | 电源、信号链、启动链、构建/烧录 |
@@ -129,13 +139,16 @@ permalink: hardware/resources
 
 ## 7. 下载与核对清单
 
-- [ ] 从百度网盘或 OSHWHub 下载原理图 PDF / PCB / BOM
+- [x] 核心板原理图 V1.2 PDF 已归档（`资料/SCH_黄山派核心板_SCH_V1.2_2026-11-29.pdf`）
+- [x] 模组规格书 V0.2 下载原文件已归档
+- [ ] 完整 PCB / BOM / 屏幕板原理图本地归档
 - [ ] 核对实物板卡版本与原理图版本（V1.0 / V1.2）
 - [ ] 核对充电 IC（SY6103 / AW32001）与 PA01 用途
 - [ ] 补充板卡正反面、接口、跳线照片到 `hardware/assets/`
-- [ ] 把原理图 PDF 放入 `资料/`（大文件按需）
 - [ ] 更新 `pinmap.csv`（如发现文档与实际丝印不一致）
 - [ ] 在 `index.html` 的资源页补充新链接
+
+> 说明：PDF 内容未由 AI 直接解析；以上按文件名、版本和大小登记。若需要核对某页网络，请把该页截图或可复制文本发给 AI。
 
 ---
 

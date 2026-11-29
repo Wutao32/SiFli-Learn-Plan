@@ -102,6 +102,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <button data-tab="power">电源</button>
     <button data-tab="pins">引脚</button>
     <button data-tab="peripherals">外设</button>
+    <button data-tab="schematic">原理图</button>
     <button data-tab="resources">资源</button>
   </div>
 </nav>
@@ -332,6 +333,64 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     </div>
   </section>
 
+
+  <section id="schematic" class="tab-panel">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>核心板原理图 V1.2</h2>
+        <p>9 页 · 更新 2025-06-26 · 点击缩略图查看原图；第 9 页为超长机械/装配图，见 PDF。</p>
+      </div>
+      <div class="grid2">
+        <a class="resource" href="schematic/page-01.png" target="_blank" rel="noopener">
+          <span class="tag">Page 01 · 核心板总图</span><strong>SF32LB52-MOD-1 引脚与功耗测试点</strong>
+          <span>U1 模组 · LP5240 · USB 22Ω · 功耗测试点</span>
+          <img src="schematic/page-01.png" alt="原理图第 1 页" style="width:100%;border-radius:8px;margin-top:8px">
+        </a>
+        <a class="resource" href="schematic/page-02.png" target="_blank" rel="noopener">
+          <span class="tag">Page 02 · POWER</span><strong>OVP & Charger & 电池</strong>
+          <span>LP5305AQVF · AW32001ECSR · LP5240 · ETA5055</span>
+          <img src="schematic/page-02.png" alt="原理图第 2 页" style="width:100%;border-radius:8px;margin-top:8px">
+        </a>
+        <a class="resource" href="schematic/page-03.png" target="_blank" rel="noopener">
+          <span class="tag">Page 03 · DEBUG</span><strong>USB-C / CH340N / 调试</strong>
+          <span>USB1 · CH340N · CH_3V3 · PA44 VBUS_DET</span>
+          <img src="schematic/page-03.png" alt="原理图第 3 页" style="width:100%;border-radius:8px;margin-top:8px">
+        </a>
+        <a class="resource" href="schematic/page-04.png" target="_blank" rel="noopener">
+          <span class="tag">Page 04 · LCM_QSPI_Panel</span><strong>AMOLED + FT6146 触摸</strong>
+          <span>22p FPC · QSPI · 触摸 I2C1 · 串阻/测试点</span>
+          <img src="schematic/page-04.png" alt="原理图第 4 页" style="width:100%;border-radius:8px;margin-top:8px">
+        </a>
+        <a class="resource" href="schematic/page-05.png" target="_blank" rel="noopener">
+          <span class="tag">Page 05 · MicroSD</span><strong>TF 卡 / SPI1</strong>
+          <span>TF-115Y-ACP9 · PA29/28/24/25/27</span>
+          <img src="schematic/page-05.png" alt="原理图第 5 页" style="width:100%;border-radius:8px;margin-top:8px">
+        </a>
+        <a class="resource" href="schematic/page-06.png" target="_blank" rel="noopener">
+          <span class="tag">Page 06 · AUDIO</span><strong>Class-D PA + MEMS MIC</strong>
+          <span>NS4150B · LMA2718T421-OA5 · PA42 · 喇叭 CN2</span>
+          <img src="schematic/page-06.png" alt="原理图第 6 页" style="width:100%;border-radius:8px;margin-top:8px">
+        </a>
+        <a class="resource" href="schematic/page-07.png" target="_blank" rel="noopener">
+          <span class="tag">Page 07 · GPIO / KEY / RGB</span><strong>按键 / RGB / 30p / 马达</strong>
+          <span>KEY1/KEY2 · WS2812B-2020 · CN3 · 电源跳线</span>
+          <img src="schematic/page-07.png" alt="原理图第 7 页" style="width:100%;border-radius:8px;margin-top:8px">
+        </a>
+        <a class="resource" href="schematic/page-08.png" target="_blank" rel="noopener">
+          <span class="tag">Page 08 · Sensor</span><strong>IMU / 磁力计 / 环境光</strong>
+          <span>LSM6DS3TR-C 0x69 · MMC5603NJ 0x30 · LTR-303ALS 0x29</span>
+          <img src="schematic/page-08.png" alt="原理图第 8 页" style="width:100%;border-radius:8px;margin-top:8px">
+        </a>
+      </div>
+      <div class="grid3" style="margin-top:16px">
+        <div class="card"><h3>电源 / 充电</h3><p>OVP <b>LP5305AQVF</b>（兼容 SY5320）；Charger <b>AW32001ECSR</b>（兼容 SY6105 / MP2662 等）。V1.2 实际不是 SY6103。</p></div>
+        <div class="card"><h3>传感器 I2C</h3><p>LSM6DS3TR-C <b>0x69</b> · MMC5603NJ <b>0x30</b> · LTR-303ALS-01 <b>0x29</b>；GS_3V3 由 <b>PA30</b> 控制。</p></div>
+        <div class="card"><h3>版本差异</h3><p>RGB 为 <b>WS2812B-2020</b>（文档写 SK6812）；模组 V0.2 写 BT 5.3，当前资料写 BT 6.3。</p></div>
+      </div>
+      <div class="note">第 9 页为超长机械/装配图；完整 PDF：<a href="../资料/SCH_黄山派核心板_SCH_V1.2_2026-11-29.pdf">SCH_黄山派核心板_SCH_V1.2_2026-11-29.pdf</a> · 页索引：<a href="schematic.md">schematic.md</a></div>
+    </div>
+  </section>
+
   <section id="resources" class="tab-panel">
     <div class="wrap">
       <div class="section-head">
@@ -343,8 +402,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         · <a href="https://wiki.lckfb.com/zh-hans/hspi-sf32lb52/download-center.html" target="_blank" rel="noopener">资料下载中心</a>
         · <a href="https://pan.baidu.com/s/1vZOxqFtBuWrd3VZKQWHyVw?pwd=ew73" target="_blank" rel="noopener">百度网盘（提取码 ew73）</a>
       </div>
+      <div class="note" style="margin:0 0 16px;border-color:rgba(63,185,80,.3);background:rgba(63,185,80,.08);color:#b7f0c0">
+        ✅ 已归档本地文件：核心板原理图 V1.2（2026-11-29） · 模组规格书 V0.2。PDF 内容未由 AI 直接解析，按文件名/版本/大小登记。
+      </div>
       <div class="grid3">
-        <a class="resource" href="../../source/zh_CN/board/sf32lb52x/SF32LB52-黄山派.md"><span class="tag">Local · Board</span><strong>黄山派使用指南</strong><span>引脚、电源、屏幕、音频、电池、30p/22p</span></a>
+        <a class="resource" href="https://wiki.sifli.com/board/sf32lb52x/SF32LB52-%E9%BB%84%E5%B1%B1%E6%B4%BE.html" target="_blank" rel="noopener"><span class="tag">Official · Board</span><strong>黄山派使用指南</strong><span>官方 Wiki · 本地 source/zh_CN/board/sf32lb52x</span></a>
         <a class="resource" href="../assets/HSP_Block_Diagram.svg"><span class="tag">Local · Diagram</span><strong>官方功能框图</strong><span>HSP_Block_Diagram.svg</span></a>
         <a class="resource" href="https://wiki.sifli.com/board/sf32lb52x/SF32LB52-%E9%BB%84%E5%B1%B1%E6%B4%BE.html" target="_blank" rel="noopener"><span class="tag">Official · Wiki</span><strong>SiFli Wiki 黄山派</strong><span>官方板卡指南、引脚、电源、屏幕</span></a>
         <a class="resource" href="https://wiki.lckfb.com/zh-hans/hspi-sf32lb52/lckfb-hspi-sf32lb52/" target="_blank" rel="noopener"><span class="tag">Official · LCSC</span><strong>立创黄山派教程 / 资料入口</strong><span>环境、GPIO、I2C、LVGL、watch UI</span></a>
@@ -355,7 +417,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         <a class="resource" href="../资料/SF32LB52x-芯片技术规格书.pdf"><span class="tag">Local · PDF</span><strong>SF32LB52x 芯片规格书</strong><span>DS5201 V2.5.3</span></a>
         <a class="resource" href="../资料/SF32LB52-MOD-1-模组规格书.pdf"><span class="tag">Local · PDF</span><strong>SF32LB52-MOD-1 模组规格书</strong><span>DS5203 V0.3</span></a>
         <a class="resource" href="../资料/SF32LB52x-用户手册.pdf"><span class="tag">Local · PDF</span><strong>SF32LB52x 用户手册</strong><span>UM5201 V0.8.8</span></a>
+        <a class="resource" href="../资料/UM5201-SF32LB52x-用户手册 V0p8p5.pdf"><span class="tag">Local · PDF</span><strong>用户手册 V0.8.5</strong><span>下载原文件 · 已有 V0.8.8</span></a>
         <a class="resource" href="../资料/SF32LB52x-产品简介.pdf"><span class="tag">Local · PDF</span><strong>SF32LB52x 产品简介</strong><span>PB5201</span></a>
+        <a class="resource" href="../资料/SCH_黄山派核心板_SCH_V1.2_2026-11-29.pdf"><span class="tag">Local · Schematic</span><strong>核心板原理图 V1.2</strong><span>2026-11-29 · 4.7 MB</span></a>
+        <a class="resource" href="schematic.md"><span class="tag">Local · Schematic</span><strong>原理图页索引</strong><span>9 页 · 关键器件/地址/跳线</span></a>
+        <a class="resource" href="../资料/DS5203-SF32LB52-MOD-1技术规格书+V0p2.pdf"><span class="tag">Local · PDF</span><strong>模组规格书 V0.2</strong><span>下载原文件 · 已有 V0.3</span></a>
         <a class="resource" href="../openvela/README.md"><span class="tag">Local · OpenVela</span><strong>openvela 工作区笔记</strong><span>板级路径、构建、烧录、NSH</span></a>
         <a class="resource" href="https://github.com/open-vela/vendor_sifli/blob/dev-ai-contest-2026/boards/sf32lb52/lckfb_huangshan_pi/README_zh-cn.md" target="_blank" rel="noopener"><span class="tag">Software · OpenVela</span><strong>openvela 黄山派板级 README</strong><span>构建 / 烧录 / 外设 / NSH</span></a>
         <a class="resource" href="https://github.com/OpenSiFli/SiFli-SDK/tree/main/customer/boards/sf32lb52-lchspi-ulp" target="_blank" rel="noopener"><span class="tag">Software · SDK</span><strong>SiFli SDK 板级配置</strong><span>board.conf、引脚、显示/触摸/音频</span></a>

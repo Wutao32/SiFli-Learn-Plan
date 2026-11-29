@@ -34,19 +34,25 @@ permalink: hardware/readme
 | `pinmap.csv` | 模组 68 pin + 30p + 22p，共 120 行，机器可读 |
 | `pinmap.md` | 同上的 Markdown 表格，适合 GitHub 阅读 |
 | `resources.md` | 完整资源清单（本地 + 官方 + 软件 + 工具） |
+| `schematic.md` | 核心板原理图 V1.2 页索引 + 关键核对结果 |
+| `schematic/` | 原理图第 1–8 页渲染图（PNG，180 DPI） |
 | `../assets/HSP_Block_Diagram.svg` | 官方功能框图 |
 | `../scripts/render_hardware.py` | 从板卡指南解析引脚并生成上述文件 |
 
-打开方式：
+打开方式（WSL 没有桌面浏览器）：
 
 ```bash
-# 直接打开可视化页
-xdg-open hardware/index.html
+# 启动本地 HTTP 服务，并尝试用 Windows 默认浏览器打开
+./hardware/serve.sh
 
-# 或启动本地 HTTP 服务
-python3 -m http.server 8000
-# 浏览器打开 http://localhost:8000/hardware/
+# 手动打开
+# Windows 浏览器访问：http://localhost:8000/hardware/
+# 也可以：
+cmd.exe /c start "" "http://localhost:8000/hardware/"
 ```
+
+> `xdg-open` 报 `No applications found for mimetype: text/html` 是 WSL 没有安装浏览器，
+> 不是页面错误。不要为此安装桌面环境；直接用 Windows 浏览器访问上述 URL 即可。
 
 ---
 
@@ -68,6 +74,23 @@ python3 -m http.server 8000
 | 扩展 | 30p 1.27mm 排针、22p 0.5mm QSPI FPC |
 | 电源 | USB-C 5V / 电池 3.7–4.7V / VSYS / VCC_3V3 |
 
+### 3.1 原理图 V1.2 关键核对
+
+| 项目 | V1.2 原理图实际值 |
+| --- | --- |
+| 充电 IC | **AW32001ECSR**（兼容 SY6105/MP2662 等；不是 SY6103） |
+| OVP | **LP5305AQVF**（兼容 SY5320-DBFRS） |
+| VSYS_1 开关 | LP5240HVF，使能 `PA38` |
+| VCC_3V3 LDO | ETA5055，使能 `PA26` |
+| 传感器 GS_3V3 | ETA5055，使能 `PA30` |
+| LSM6DS3TR-C | I2C 7-bit `0x69`，INT1 `PA31` |
+| MMC5603NJ | I2C 7-bit `0x30` |
+| LTR-303ALS-01 | I2C 7-bit `0x29` |
+| RGB LED | WS2812B-2020 |
+| 音频 PA | NS4150B，`PA42` 使能 |
+
+> 逐页说明、器件和跳线见 [schematic.md](schematic.md)；第 1–8 页 PNG 在 `schematic/`。
+
 ---
 
 ## 4. 已有本地资料
@@ -82,8 +105,11 @@ python3 -m http.server 8000
 | 跳线/测试点说明 | `../../source/zh_CN/board/sf32lb52x/assets/HSP_Core_T_Jumper.svg` |
 | 芯片规格书 | `../资料/SF32LB52x-芯片技术规格书.pdf` |
 | 模组规格书 | `../资料/SF32LB52-MOD-1-模组规格书.pdf` |
-| 用户手册 | `../资料/SF32LB52x-用户手册.pdf` |
+| 用户手册 V0.8.8 | `../资料/SF32LB52x-用户手册.pdf` |
+| 用户手册 V0.8.5（下载原文件） | `../资料/UM5201-SF32LB52x-用户手册 V0p8p5.pdf` |
 | 产品简介 | `../资料/SF32LB52x-产品简介.pdf` |
+| 核心板原理图 V1.2 | `../资料/SCH_黄山派核心板_SCH_V1.2_2026-11-29.pdf` |
+| 模组规格书 V0.2（下载原文件） | `../资料/DS5203-SF32LB52-MOD-1技术规格书+V0p2.pdf` |
 | SiFli SDK 板级配置 | `/home/sf/SiFli-SDK/main/customer/boards/sf32lb52-lchspi-ulp` |
 | openvela 板级配置 | `/home/sf/openvela/vendor/sifli/boards/sf32lb52/lckfb_huangshan_pi` |
 | openvela 环境笔记 | `../openvela/README.md` |
@@ -115,7 +141,11 @@ python3 -m http.server 8000
 - [x] 引脚 CSV / Markdown
 - [x] SiFli SDK / openvela 板级配置索引
 - [x] 官方资料下载入口（立创教程 / 下载中心 / 百度网盘）
-- [ ] 把百度网盘中的原理图/PCB/BOM 下载并做本地版本归档
+- [x] 核心板原理图 V1.2 PDF 已归档（`资料/SCH_黄山派核心板_SCH_V1.2_2026-11-29.pdf`）
+- [x] 原理图第 1–8 页已渲染为 PNG，页索引见 `schematic.md`
+- [x] 模组规格书 V0.2 下载原文件已归档
+- [x] 核对 V1.2 关键电源/充电/传感器差异（见 `schematic.md`）
+- [ ] 完整 PCB / BOM / 屏幕板原理图本地归档
 - [ ] 核对 V1.0 / V1.2 原理图差异
 - [ ] 把实际板卡照片/接口照片补充到 `hardware/assets/`
 

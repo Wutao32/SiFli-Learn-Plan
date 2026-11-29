@@ -8,3 +8,7 @@ __pycache__/
 # SiFli build outputs
 demos/**/project/build_*/
 demos/**/project/.sconsign.dblite
+
+# Windows download metadata (WSL / NTFS / WPS)
+*:Zone.Identifier
+*:WPSSyncID
