@@ -1,0 +1,121 @@
+interface,pin,signal,function
+module,1,GND,接地
+module,2,PA_44,VBUS_DET，充电器插入检测
+module,3,PA_43,KEY2
+module,4,PA_42,Audio_PA_EN
+module,5,PA_23,XTAL32K_XO，默认NC
+module,6,PA_22,XTAL32K_XI，默认NC
+module,7,PA_41,触摸屏中断INT
+module,8,PA_40,传感器I2C1_SCL
+module,9,PA_39,传感器I2C1_SDA
+module,10,PA_38,VSYS to VSYS_1切换控制
+module,11,PA_37,触摸屏I2C_SCL
+module,12,PA_36,USB_DM
+module,13,PA_35,USB_DP
+module,14,PA_34,HOME和长按复位按键
+module,15,PA_33,触摸屏I2C_SDA
+module,16,PA_32,RGB LED
+module,17,VDD33_VOUT2,3.3V电源输出
+module,18,PA_24,SPI1_DIO，SD卡接口信号
+module,19,PA_25,SPI1_DI，SD卡接口信号
+module,20,PA_26,VSYS_1 to VCC33切换控制
+module,21,PA_27,SD卡_CD信号
+module,22,PA_28,SPI1_CLK，SD卡接口信号
+module,23,PA_29,SPI1_CS，SD卡接口信号
+module,24,PA_30,VSYS_1 to HR3V3切换控制
+module,25,PA_31,传感器INT1
+module,26,GND,接地
+module,27,VBAT,3.7~4.7V电源输入
+module,28,PA_20,vibrator PWM
+module,29,PA_19,"DB_UART_TXD, 程序下载及软件调试接口"
+module,30,PA_18,"DB_UART_RXD, 程序下载及软件调试接口"
+module,31,PA_11,Charger I2C0_SDA
+module,32,PA_10,Charger I2C0_SCL
+module,33,AU_DAC1P_OUT,模拟音频输出信号
+module,34,AU_DAC1N_OUT,模拟音频输出信号
+module,35,GND,接地
+module,36,MIC_BIAS,MIC偏置电压
+module,37,MIC_ADC_IN,MIC输入信号
+module,38,PA_09,触摸屏中断RST
+module,39,PA_08,QSPI D3，LCD接口信号
+module,40,PA_07,QSPI D2，LCD接口信号
+module,41,PA_06,QSPI D1，E-Paper DC，LCD接口信号
+module,42,PA_05,QSPI D0，E-Paper SDI，LCD接口信号
+module,43,PA_04,QSPI CLK，E-Paper SCLK，LCD接口信号
+module,44,PA_03,QSPI CS，E-Paper CS，LCD接口信号
+module,45,PA_02,QSPI TE，E-Paper BUSY，LCD接口信号
+module,46,PA_01,BL PWM，LCD接口信号
+module,47,PA_00,RSTB，LCD接口信号
+module,48,GND,接地
+module,49,GND,接地
+module,50,GND,接地
+module,51,GND,接地
+module,52,GND,接地
+module,53,GND,接地
+module,54,GND,接地
+module,55,GND,接地
+module,56,GND,接地
+module,57,GND,接地
+module,58,GND,接地
+module,58,GND,接地
+module,60,GND,接地
+module,61,VBATS,电池电压检测输入
+module,62,NC,NC
+module,63,PA_15,MPI2_D0，SD1_CMD
+module,64,PA_16,MPI2_CLK，SD1_D0
+module,65,PA_17,MPI2_D3，SD1_D1
+module,66,PA_14,MPI2_D2，SD1_CLK
+module,67,PA_13,MPI2_D1，SD1_D3
+module,68,PA_12,MPI2_CS，SD1_D2
+30p,1,USB_VBUS_5V,USB TypeC VBUS
+30p,2,USB_VBUS_5V,USB TypeC VBUS
+30p,3,GND,接地
+30p,4,GND,接地
+30p,5,VBAT_S,VBAT电源输出，需和VBAT管脚短接
+30p,6,VBAT,VBAT电源输入，需和VBAT_S管脚短接
+30p,7,VSYS_S,VSYS电源输出，需和VSYS管脚短接
+30p,8,VSYS,VSYS电源输入，需和VSYS_S管脚短接
+30p,9,GND,接地
+30p,10,GND,接地
+30p,11,VCC_3V3_S,VCC_3V3电源输出，需和VCC_3V3管脚短接
+30p,12,VCC_3V3,VCC_3V3电源输入，需和VCC_3V3_S管脚短接
+30p,13,PA_36,Default USB_DM
+30p,14,PB_39,Default I2C1_SDA
+30p,15,PA_35,Default USB_DP
+30p,16,PA_40,Default I2C1_SCL
+30p,17,PA_32,"Default RGN-LED data, 可以用做GPIO"
+30p,18,PA_30,Default Sensor power control，当GPIO使用时，会影响PA39和PA40
+30p,19,PA_29,Default SPI1_CS，可以用做GPIO，扩展时核心板上的TF卡不能插入
+30p,20,PA_24,Default SPI1_DO，可以用做GPIO，扩展时核心板上的TF卡不能插入
+30p,21,PA_28,Default SPI1_CLK，可以用做GPIO，扩展时核心板上的TF卡不能插入
+30p,22,PA_25,Default SPI1_DI，可以用做GPIO，扩展时核心板上的TF卡不能插入
+30p,23,PA_27,Default SD_DET，可以用做GPIO，扩展时核心板上的TF卡不能插入
+30p,24,PA_20,Default VIB PWM，可以用做GPIO，扩展时核心板上的马达不能焊接
+30p,25,PA_19,Debug UART_TXD
+30p,26,PA_34,KEY1，开关机和长按10s复位
+30p,27,PA_18,Debug UART_RXD
+30p,28,PA_43,KEY2，功能按键
+30p,29,PA_11,Default I2C0_SDA
+30p,30,PA_10,Default I2C0_SCL
+22p,1,VBAT,VBAT电源输出
+22p,2,PA_01,BL_PWM信号（TFT屏时使用）
+22p,3,PA_07,QSPI D2，LCD接口信号
+22p,4,PA_08,QSPI D3，LCD接口信号
+22p,5,NC,NC
+22p,6,NC,NC
+22p,7,NC,NC
+22p,8,NC,NC
+22p,9,NC,NC
+22p,10,NC,NC
+22p,11,PA_02,QSPI TE，LCD接口信号
+22p,12,PA_00,LCD Reset，LCD接口信号
+22p,13,PA_04,QSPI CLK，SPI CLK，LCD接口信号
+22p,14,PB_05,QSPI D0，SPI SDI，LCD接口信号
+22p,15,PA_03,QSPI CS，SPI CS，LCD接口信号
+22p,16,PA_06,QSPI D1，SPI DC，LCD接口信号
+22p,17,VDD_3V3,3.3V电源输出
+22p,18,PA_41,触摸屏INT中断信号
+22p,19,PA_33,触摸屏I2C_SDA信号
+22p,20,PA_37,触摸屏I2C_SCL信号
+22p,21,PA_09,触摸屏RTN复位信号
+22p,22,GND,接地

@@ -33,6 +33,7 @@ permalink: sifli-learn/readme
 | `scripts/fetch_docs.sh` | 重新下载官方 PDF |
 | `progress/` | 按日期存档的学习进度与复盘 |
 | `openvela/` | OpenVela 工作区笔记、构建/烧录/串口脚本 |
+| `hardware/` | 硬件系统图、完整引脚表、电源树、官方资料下载入口 |
 
 > 打开 `index.html` 可以看到带进度勾选的可视化路线图；所有勾选保存在浏览器本地。
 
@@ -41,6 +42,17 @@ permalink: sifli-learn/readme
 - **2026-11-29 · P0**：环境搭建、`hello_world` 编译、Windows/WSL 双路径烧录、串口验证、usbipd 自动重连。详见 [progress/2026-11-29-环境与第一个Demo.md](progress/2026-11-29-环境与第一个Demo.md)。
 - **2026-11-29 · OpenVela O0**：复用 `/home/sf/openvela` 工作区，补齐 git-lfs / Zig host 工具，构建并 460800 烧录，NSH、8 MB PSRAM、LVGL 全部验证通过。详见 [progress/2026-11-29-OpenVela环境搭建.md](progress/2026-11-29-OpenVela环境搭建.md)。
 - **2026-11-29 · OpenVela O1（部分）**：`/dev`、`fb`、ADC、RTC、LVGL、`ostest` 多数子系统通过；按键用户态事件与 I2C 用户态扫描待查。详见 [progress/2026-11-29-OpenVela-O1外设自检.md](progress/2026-11-29-OpenVela-O1外设自检.md)。
+
+## 硬件资源
+
+![黄山派硬件系统图](hardware/overview.svg)
+
+- 交互式硬件页：[hardware/index.html](hardware/index.html)
+- 完整引脚表：[pinmap.csv](hardware/pinmap.csv)（120 行：模组 68 + 30p 30 + 22p 22）
+- 官方资料下载：立创黄山派教程 / [下载中心](https://wiki.lckfb.com/zh-hans/hspi-sf32lb52/download-center.html) / [百度网盘（提取码 `ew73`）](https://pan.baidu.com/s/1vZOxqFtBuWrd3VZKQWHyVw?pwd=ew73)
+- 资源清单：[hardware/resources.md](hardware/resources.md)
+
+> 系统级连接示意，非电气原理图；完整网络、器件参数和 PCB 以官方原理图/设计文件为准。
 
 ## 知识库 MCP
 

@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>黄山派硬件资源与连接图</title>
+<style>
+:root{--bg:#080c18;--panel:#111827;--panel2:#0f172a;--line:#243044;--text:#e6edf3;--muted:#9aa7b8;--blue:#58a6ff;--cyan:#39d0d8;--green:#3fb950;--orange:#f0883e;--purple:#a371f7;--pink:#f778ba;--yellow:#e3b341;--radius:18px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei","PingFang SC","WenQuanYi Micro Hei",system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+code,pre{font-family:"JetBrains Mono","Cascadia Code",SFMono-Regular,Consolas,monospace}
+.bg{position:fixed;inset:0;z-index:-2;background:radial-gradient(900px 500px at 85% -5%,rgba(240,136,62,.16),transparent 60%),radial-gradient(700px 420px at 5% 20%,rgba(57,208,216,.12),transparent 60%),radial-gradient(800px 500px at 50% 110%,rgba(163,113,247,.10),transparent 60%),var(--bg)}
+.bg::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(36,48,68,.35) 1px,transparent 1px),linear-gradient(90deg,rgba(36,48,68,.35) 1px,transparent 1px);background-size:48px 48px;mask-image:radial-gradient(circle at 50% 0%,#000 0%,transparent 70%)}
+.wrap{max-width:1280px;margin:0 auto;padding:0 24px}
+.eyebrow{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--orange);font-weight:700;margin-bottom:14px}
+.hero{padding:76px 0 36px}
+.hero h1{font-size:clamp(38px,5.6vw,64px);line-height:1.05;margin:0 0 18px;letter-spacing:-.03em;font-weight:800}
+.hero .grad{background:linear-gradient(100deg,var(--orange),var(--yellow) 40%,var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:18px;color:var(--muted);max-width:850px;margin:0 0 22px}
+.badges{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(17,24,39,.7);font-size:12px;color:var(--muted)}
+.badge b{color:var(--text)}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.stat{background:rgba(17,24,39,.72);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.stat b{display:block;font-size:22px;line-height:1.1;letter-spacing:-.02em}
+.stat span{font-size:11px;color:var(--muted)}
+.tabs{position:sticky;top:0;z-index:20;background:rgba(8,12,24,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:10px;padding-bottom:10px}
+.tabs button{white-space:nowrap;padding:7px 14px;border-radius:999px;color:var(--muted);font-size:13px;font-weight:600;border:1px solid transparent;background:none;cursor:pointer;font-family:inherit}
+.tabs button:hover{color:var(--text);background:var(--panel);border-color:var(--line)}
+.tabs button.active{color:#0b1020;background:linear-gradient(120deg,var(--orange),var(--yellow));border-color:transparent}
+section{padding:54px 0;scroll-margin-top:64px}
+.tab-panel{display:none}.tab-panel.active{display:block}
+.section-head{max-width:850px;margin-bottom:28px}
+.section-head h2{font-size:clamp(26px,3.4vw,38px);line-height:1.15;margin:0 0 10px;letter-spacing:-.02em}
+.section-head p{color:var(--muted);font-size:15px;margin:0}
+.panel{background:linear-gradient(180deg,rgba(17,24,39,.94),rgba(15,23,42,.94));border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:0 24px 70px rgba(0,0,0,.25)}
+.panel img{display:block;width:100%;height:auto;border-radius:12px}
+.panel-note{margin:12px 4px 2px;color:var(--muted);font-size:12.5px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.card{background:rgba(17,24,39,.82);border:1px solid var(--line);border-radius:16px;padding:18px 18px 16px}
+.card h3{margin:0 0 6px;font-size:17px}.card p{margin:0;color:var(--muted);font-size:13px}
+.card .bus{display:inline-flex;margin:0 4px 4px 0;padding:2px 8px;border-radius:999px;font-size:10px;font-weight:700;font-family:"JetBrains Mono",monospace;border:1px solid currentColor}
+.card ul{margin:8px 0 0;padding-left:16px;color:var(--muted);font-size:12.5px}.card li{margin:2px 0}
+.mono{font-family:"JetBrains Mono",monospace;font-size:12px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--muted);font-size:11px;letter-spacing:.05em;text-transform:uppercase;position:sticky;top:0;background:#111827;z-index:1}
+td:first-child{color:var(--cyan);font-family:"JetBrains Mono",monospace;white-space:nowrap}
+.table-wrap{max-height:620px;overflow:auto;border:1px solid var(--line);border-radius:12px}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}
+.toolbar button{padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);color:var(--muted);font-size:12px;cursor:pointer;font-family:inherit}
+.toolbar button.active{color:#0b1020;background:var(--cyan);border-color:transparent}
+.toolbar input{flex:1;min-width:180px;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font-family:inherit;font-size:12px;outline:none}
+.toolbar input:focus{border-color:var(--cyan)}
+.count{color:var(--muted);font-size:12px}
+.resource{display:flex;flex-direction:column;gap:4px;background:rgba(17,24,39,.82);border:1px solid var(--line);border-radius:14px;padding:15px 16px;transition:transform .15s ease,border-color .15s ease}
+.resource:hover{transform:translateY(-2px);border-color:#3b4b63;text-decoration:none}
+.resource .tag{font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--orange);font-weight:700}
+.resource strong{font-size:14px;color:var(--text)}
+.resource span{font-size:12px;color:var(--muted)}
+.note{margin-top:16px;padding:12px 14px;border-radius:12px;border:1px solid rgba(240,136,62,.3);background:rgba(240,136,62,.08);color:#f5c9a8;font-size:12.5px}
+.kbd{font-family:"JetBrains Mono",monospace;font-size:11px;background:#0a1220;border:1px solid var(--line);border-radius:6px;padding:2px 6px;color:#c9d6e6}
+footer{border-top:1px solid var(--line);padding:28px 0 38px;color:var(--muted);font-size:12.5px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media (max-width:1050px){.stats{grid-template-columns:repeat(3,1fr)}.grid4{grid-template-columns:repeat(2,1fr)}.grid3{grid-template-columns:1fr 1fr}}
+@media (max-width:760px){.stats{grid-template-columns:1fr 1fr}.grid2,.grid3,.grid4{grid-template-columns:1fr}.hero{padding-top:50px}section{padding:40px 0}}
+@media print{.bg,.tabs{display:none!important}.tab-panel{display:block!important}body{background:#fff;color:#111}.panel,.card,.resource{background:#fff!important;border-color:#ccc!important;box-shadow:none!important}.section-head p,.card p,.card ul,.panel-note,.resource span,footer{color:#333!important}}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Huangshan Pi · Hardware Resource Map</div>
+    <h1>黄山派<span class="grad">硬件系统图</span></h1>
+    <p class="lead">
+      把立创·黄山派的电源、模组、显示、触摸、传感器、音频、存储、按键、USB 和扩展接口
+      整理成一张可读的系统连接图，并汇总官方原理图、数据手册、SDK/openvela 板级配置等已有资源。
+    </p>
+    <div class="badges">
+      <span class="badge"><b>SF32LB52-MOD-1-N16R8</b> 核心模组</span>
+      <span class="badge"><b>系统级连接</b> 非电气原理图</span>
+      <span class="badge"><b>V1.x</b> 以实物/对应版本原理图为准</span>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>1.85"</b><span>AMOLED · 390×450</span></div>
+      <div class="stat"><b>8 MB</b><span>OPI-PSRAM</span></div>
+      <div class="stat"><b>16 MB</b><span>QSPI-NOR</span></div>
+      <div class="stat"><b>BT 6.3</b><span>双模蓝牙</span></div>
+      <div class="stat"><b>30p + 22p</b><span>排针 + FPC</span></div>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs">
+  <div class="wrap">
+    <button class="active" data-tab="overview">总览</button>
+    <button data-tab="power">电源</button>
+    <button data-tab="pins">引脚</button>
+    <button data-tab="peripherals">外设</button>
+    <button data-tab="resources">资源</button>
+  </div>
+</nav>
+
+<main>
+  <section id="overview" class="tab-panel active">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>一张图看懂板级连接</h2>
+        <p>绿色=SPI，青色=I2C，黄色=QSPI，橙色=电源，紫色=音频，粉色=USB/存储。详细引脚见“引脚”页。</p>
+      </div>
+      <div class="panel">
+        <img src="overview.svg" alt="黄山派系统级硬件连接图">
+        <p class="panel-note">系统级连接示意，不替代官方电气原理图。完整网络、器件参数和 PCB 以官方设计文件为准。</p>
+      </div>
+      <div class="grid2" style="margin-top:16px">
+        <div class="panel">
+          <img src="../assets/HSP_Block_Diagram.svg" alt="黄山派官方功能框图">
+          <p class="panel-note">官方功能框图（来自 SiFli Wiki / 本地仓库 assets）。</p>
+        </div>
+        <div class="card">
+          <h3>核心规格</h3>
+          <ul>
+            <li>SoC：SF32LB525UC6，HCPU Cortex-M33+ @240MHz，LCPU @24MHz</li>
+            <li>存储：512KB + 64KB SRAM，8MB OPI-PSRAM，16MB QSPI-NOR</li>
+            <li>显示：1.85" AMOLED，390×450，CO5300，QSPI</li>
+            <li>触摸：FT6146，I2C + INT/RST</li>
+            <li>传感器：LSM6DS3TR-C、MMC5603NJ、LTR-303ALS-01</li>
+            <li>音频：MEMS MIC、DAC、Class-D PA、GH1.25 喇叭</li>
+            <li>无线：双模蓝牙 6.3；USB 2.0 FS</li>
+            <li>扩展：30p 排针、22p QSPI FPC、TF 卡、RGB LED、马达</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="power" class="tab-panel">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>电源与测量点</h2>
+        <p>正常工作时 30p 的 5-6、7-8、11-12 必须短接；这三组跳线也是串电流表测功耗的位置。</p>
+      </div>
+      <div class="grid2">
+        <div class="card">
+          <h3>电源树</h3>
+          <p class="mono">USB-C 5V → OVP SY5320 → Charger → VSYS → LP5240 → ETA5055 → VCC_3V3</p>
+          <p class="mono" style="margin-top:8px">Battery 3.7–4.7V → VBAT → 模组</p>
+          <p style="margin-top:10px">充电 IC 在不同版本文档中记录为 <b>SY6103</b> 或 <b>AW32001</b>；以实物和对应版本原理图为准。</p>
+        </div>
+        <div class="card">
+          <h3>电源轨</h3>
+          <table>
+            <thead><tr><th>轨</th><th>来源</th><th>用途</th></tr></thead>
+            <tbody>
+              <tr><td>VBUS 5V</td><td>USB-C</td><td>充电 / 系统</td></tr>
+              <tr><td>VBAT 3.7–4.7V</td><td>电池 / 充电 IC</td><td>模组、马达等</td></tr>
+              <tr><td>VSYS</td><td>充电 IC</td><td>系统电源</td></tr>
+              <tr><td>VCC_3V3</td><td>LP5240 + ETA5055</td><td>屏幕、传感器、扩展</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="grid2" style="margin-top:16px">
+        <div class="card">
+          <h3>30p 电源跳线</h3>
+          <table>
+            <thead><tr><th>排针</th><th>信号</th><th>说明</th></tr></thead>
+            <tbody>
+              <tr><td>5 / 6</td><td>VBAT_S / VBAT</td><td>电池与充电 IC/模组之间；正常短接</td></tr>
+              <tr><td>7 / 8</td><td>VSYS_S / VSYS</td><td>系统电源；正常短接</td></tr>
+              <tr><td>11 / 12</td><td>VCC_3V3_S / VCC_3V3</td><td>3.3V 主电；正常短接</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card">
+          <h3>电池与充电</h3>
+          <ul>
+            <li>450–500mAh 单芯聚合物锂电池，GH-1.25mm 正向线序</li>
+            <li>最高充电电压 4.5V，最大充电电流 500mA（默认约 450mA）</li>
+            <li>模组 VBAT 输入 3.7–4.7V，推荐 3.8V</li>
+            <li>模组 VDD33_VOUT（17 pin）默认关闭，需要软件使能内部 LDO</li>
+            <li>极性以电池座丝印为准，首次上电务必确认跳线帽</li>
+          </ul>
+        </div>
+      </div>
+      <div class="note">测量功耗时：取下对应跳线帽，把电流表串在 5-6 / 7-8 / 11-12 之间；测完恢复短接。</div>
+    </div>
+  </section>
+
+  <section id="pins" class="tab-panel">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>完整引脚表</h2>
+        <p>数据从 `SF32LB52-黄山派.md` 自动解析；支持按模组 / 30p / 22p 过滤和搜索。</p>
+      </div>
+      <div class="toolbar">
+        <button class="active" data-interface="module">模组 68 pin</button>
+        <button data-interface="30p">30p 排针</button>
+        <button data-interface="22p">22p FPC</button>
+        <input id="pin-search" type="search" placeholder="搜索信号 / 功能，例如 PA43、I2C、VBAT…">
+        <span class="count" id="pin-count"></span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Pin</th><th>Signal</th><th>Function / 说明</th></tr></thead>
+          <tbody id="pin-body"></tbody>
+        </table>
+      </div>
+      <div class="grid2" style="margin-top:16px">
+        <div class="card">
+          <h3>冲突与注意</h3>
+          <ul>
+            <li>模组 62–68 脚在 N16R8 上默认连接内部 NOR Flash，开发板不可用。</li>
+            <li>TF 卡使用 PA24/25/27/28/29，与 30p 排针复用；插 TF 卡时不要把这些脚当普通 GPIO。</li>
+            <li>22p FPC 第 14 脚丝印为 PB05，与 PA05 是同一物理网络。</li>
+            <li>源文档中模组第 58 脚出现两次（均为 GND），表中保留原始行。</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>下载完整数据</h3>
+          <p>CSV 可直接用于脚本、表格或引脚检查：</p>
+          <p style="margin-top:10px"><a href="pinmap.csv">下载 pinmap.csv</a> · <a href="pinmap.md">查看 pinmap.md</a></p>
+          <p style="margin-top:10px">Markdown 版本适合在 GitHub / 编辑器里直接阅读。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="peripherals" class="tab-panel">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>外设连接速查</h2>
+        <p>按功能拆分；引脚以模组 Pin 表为准。软件侧对应 SiFli SDK / openvela 的板级配置。</p>
+      </div>
+      <div class="grid3">
+        <div class="card">
+          <h3>AMOLED 显示</h3>
+          <span class="bus" style="color:var(--yellow)">QSPI</span><span class="bus" style="color:var(--orange)">POWER</span>
+          <ul>
+            <li>1.85" 390×450，CO5300AF-01</li>
+            <li>PA03 CS · PA04 CLK · PA05–08 D0–D3</li>
+            <li>PA02 TE · PA00 RST · PA01 BL/VADD_EN</li>
+            <li>16 bpp，351,000 B/frame</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>电容触摸</h3>
+          <span class="bus" style="color:var(--cyan)">I2C</span><span class="bus" style="color:var(--blue)">GPIO</span>
+          <ul>
+            <li>FT6146-M00</li>
+            <li>PA37 SCL · PA33 SDA</li>
+            <li>PA41 INT · PA09 RST</li>
+            <li>22p FPC 与屏幕一起引出</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>传感器</h3>
+          <span class="bus" style="color:var(--cyan)">I2C1</span>
+          <ul>
+            <li>PA40 SCL · PA39 SDA</li>
+            <li>LSM6DS3TR-C 6 轴 IMU（INT PA31）</li>
+            <li>MMC5603NJ 磁力计</li>
+            <li>LTR-303ALS-01 环境光</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>音频</h3>
+          <span class="bus" style="color:var(--purple)">ANALOG</span><span class="bus" style="color:var(--blue)">GPIO</span>
+          <ul>
+            <li>MEMS MIC → MIC_ADC_IN → ADC</li>
+            <li>DAC1P/N → Class-D PA（PA42 EN）</li>
+            <li>GH1.25 喇叭，3W/4Ω 或 2W/8Ω</li>
+            <li>芯片支持 PDM/I2S；板载 MIC 走模拟 ADC</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>TF 卡</h3>
+          <span class="bus" style="color:var(--green)">SPI1</span>
+          <ul>
+            <li>PA29 CS · PA28 CLK</li>
+            <li>PA24 DO · PA25 DI</li>
+            <li>PA27 CD</li>
+            <li>与 30p 排针复用，插卡时注意冲突</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>按键 / LED / 马达</h3>
+          <span class="bus" style="color:var(--blue)">GPIO</span><span class="bus" style="color:var(--orange)">PWM</span>
+          <ul>
+            <li>KEY1 PA34（开关机/长按 10s 复位）</li>
+            <li>KEY2 PA43（功能键）</li>
+            <li>RGB LED PA32（SK6812MINI-HS）</li>
+            <li>马达 PA20（PWM）</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>USB</h3>
+          <span class="bus" style="color:var(--pink)">USB</span><span class="bus" style="color:var(--blue)">UART</span>
+          <ul>
+            <li>USB 2.0 FS：PA35 DP / PA36 DM（30p 引出）</li>
+            <li>USB-C UART：CH340N</li>
+            <li>调试串口 PA19 TX / PA18 RX</li>
+            <li>日志波特率 1,000,000</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>扩展接口</h3>
+          <span class="bus" style="color:var(--orange)">POWER</span><span class="bus" style="color:var(--blue)">GPIO</span>
+          <ul>
+            <li>30p 1.27mm 排针：电源、GPIO、UART、I2C、SPI、USB</li>
+            <li>22p 0.5mm FPC：QSPI LCD + 触摸 I2C + 3.3V</li>
+            <li>5-6 / 7-8 / 11-12 电源跳线</li>
+            <li>支持串电流表测功耗</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>软件对应</h3>
+          <span class="bus" style="color:var(--green)">SDK</span><span class="bus" style="color:var(--cyan)">OPENVELA</span>
+          <ul>
+            <li>SiFli SDK 板级：`sf32lb52-lchspi-ulp`</li>
+            <li>openvela 板级：`lckfb_huangshan_pi/configs/nsh`</li>
+            <li>显示：`/dev/fb0`、`/dev/lcd0`</li>
+            <li>触摸：`/dev/input0`；按键：`/dev/buttons`</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="resources" class="tab-panel">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>已有资源清单</h2>
+        <p>本地资料 + 官方链接，按“文档 / 设计 / 软件 / 数据手册”分类。路径相对于 `黄山派学习计划/`。</p>
+      </div>
+      <div class="note" style="margin:0 0 16px">
+        官方硬件资料入口：<a href="https://wiki.lckfb.com/zh-hans/hspi-sf32lb52/lckfb-hspi-sf32lb52/" target="_blank" rel="noopener">立创黄山派教程</a>
+        · <a href="https://wiki.lckfb.com/zh-hans/hspi-sf32lb52/download-center.html" target="_blank" rel="noopener">资料下载中心</a>
+        · <a href="https://pan.baidu.com/s/1vZOxqFtBuWrd3VZKQWHyVw?pwd=ew73" target="_blank" rel="noopener">百度网盘（提取码 ew73）</a>
+      </div>
+      <div class="grid3">
+        <a class="resource" href="../../source/zh_CN/board/sf32lb52x/SF32LB52-黄山派.md"><span class="tag">Local · Board</span><strong>黄山派使用指南</strong><span>引脚、电源、屏幕、音频、电池、30p/22p</span></a>
+        <a class="resource" href="../assets/HSP_Block_Diagram.svg"><span class="tag">Local · Diagram</span><strong>官方功能框图</strong><span>HSP_Block_Diagram.svg</span></a>
+        <a class="resource" href="https://wiki.sifli.com/board/sf32lb52x/SF32LB52-%E9%BB%84%E5%B1%B1%E6%B4%BE.html" target="_blank" rel="noopener"><span class="tag">Official · Wiki</span><strong>SiFli Wiki 黄山派</strong><span>官方板卡指南、引脚、电源、屏幕</span></a>
+        <a class="resource" href="https://wiki.lckfb.com/zh-hans/hspi-sf32lb52/lckfb-hspi-sf32lb52/" target="_blank" rel="noopener"><span class="tag">Official · LCSC</span><strong>立创黄山派教程 / 资料入口</strong><span>环境、GPIO、I2C、LVGL、watch UI</span></a>
+        <a class="resource" href="https://wiki.lckfb.com/zh-hans/hspi-sf32lb52/hardware/board.html" target="_blank" rel="noopener"><span class="tag">Official · Hardware</span><strong>立创硬件文档</strong><span>引脚、原理图、板级说明</span></a>
+        <a class="resource" href="https://wiki.lckfb.com/zh-hans/hspi-sf32lb52/download-center.html" target="_blank" rel="noopener"><span class="tag">Official · Download</span><strong>立创资料下载中心</strong><span>原理图、PCB、示例、工具</span></a>
+        <a class="resource" href="https://pan.baidu.com/s/1vZOxqFtBuWrd3VZKQWHyVw?pwd=ew73" target="_blank" rel="noopener"><span class="tag">Official · Download</span><strong>立创官方资料网盘</strong><span>提取码 ew73 · 原理图/PCB/BOM/示例</span></a>
+        <a class="resource" href="https://oshwhub.com/li-chuang-kai-fa-ban/li-chuang-huang-shan-pai-sf32lb52-kai-fa-ban-v1-2" target="_blank" rel="noopener"><span class="tag">Design · OSHWHub</span><strong>黄山派开源硬件</strong><span>原理图 / PCB / BOM（V1.2）</span></a>
+        <a class="resource" href="../资料/SF32LB52x-芯片技术规格书.pdf"><span class="tag">Local · PDF</span><strong>SF32LB52x 芯片规格书</strong><span>DS5201 V2.5.3</span></a>
+        <a class="resource" href="../资料/SF32LB52-MOD-1-模组规格书.pdf"><span class="tag">Local · PDF</span><strong>SF32LB52-MOD-1 模组规格书</strong><span>DS5203 V0.3</span></a>
+        <a class="resource" href="../资料/SF32LB52x-用户手册.pdf"><span class="tag">Local · PDF</span><strong>SF32LB52x 用户手册</strong><span>UM5201 V0.8.8</span></a>
+        <a class="resource" href="../资料/SF32LB52x-产品简介.pdf"><span class="tag">Local · PDF</span><strong>SF32LB52x 产品简介</strong><span>PB5201</span></a>
+        <a class="resource" href="../openvela/README.md"><span class="tag">Local · OpenVela</span><strong>openvela 工作区笔记</strong><span>板级路径、构建、烧录、NSH</span></a>
+        <a class="resource" href="https://github.com/open-vela/vendor_sifli/blob/dev-ai-contest-2026/boards/sf32lb52/lckfb_huangshan_pi/README_zh-cn.md" target="_blank" rel="noopener"><span class="tag">Software · OpenVela</span><strong>openvela 黄山派板级 README</strong><span>构建 / 烧录 / 外设 / NSH</span></a>
+        <a class="resource" href="https://github.com/OpenSiFli/SiFli-SDK/tree/main/customer/boards/sf32lb52-lchspi-ulp" target="_blank" rel="noopener"><span class="tag">Software · SDK</span><strong>SiFli SDK 板级配置</strong><span>board.conf、引脚、显示/触摸/音频</span></a>
+        <a class="resource" href="../04-硬件与软件地图.md"><span class="tag">Local · Notes</span><strong>硬件与软件地图</strong><span>电源、信号链、启动链、构建/烧录</span></a>
+      </div>
+      <div class="note">
+        版本提示：仓库板卡文档标注 V1.0.0，立创开源硬件页面为 V1.2；充电 IC 在不同文档中记录为 SY6103 / AW32001。
+        接线和器件以实物丝印、对应版本原理图/PCB 为准。
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>黄山派硬件资源整理 · 2026-11 · 系统级连接示意，非电气原理图</div>
+    <div>数据来源：SiFli Wiki · 立创开发板 · openvela vendor_sifli · 本地仓库</div>
+  </div>
+</footer>
+
+<script>
+const PIN_DATA = [{"interface": "module", "pin": "1", "signal": "GND", "function": "接地"}, {"interface": "module", "pin": "2", "signal": "PA_44", "function": "VBUS_DET，充电器插入检测"}, {"interface": "module", "pin": "3", "signal": "PA_43", "function": "KEY2"}, {"interface": "module", "pin": "4", "signal": "PA_42", "function": "Audio_PA_EN"}, {"interface": "module", "pin": "5", "signal": "PA_23", "function": "XTAL32K_XO，默认NC"}, {"interface": "module", "pin": "6", "signal": "PA_22", "function": "XTAL32K_XI，默认NC"}, {"interface": "module", "pin": "7", "signal": "PA_41", "function": "触摸屏中断INT"}, {"interface": "module", "pin": "8", "signal": "PA_40", "function": "传感器I2C1_SCL"}, {"interface": "module", "pin": "9", "signal": "PA_39", "function": "传感器I2C1_SDA"}, {"interface": "module", "pin": "10", "signal": "PA_38", "function": "VSYS to VSYS_1切换控制"}, {"interface": "module", "pin": "11", "signal": "PA_37", "function": "触摸屏I2C_SCL"}, {"interface": "module", "pin": "12", "signal": "PA_36", "function": "USB_DM"}, {"interface": "module", "pin": "13", "signal": "PA_35", "function": "USB_DP"}, {"interface": "module", "pin": "14", "signal": "PA_34", "function": "HOME和长按复位按键"}, {"interface": "module", "pin": "15", "signal": "PA_33", "function": "触摸屏I2C_SDA"}, {"interface": "module", "pin": "16", "signal": "PA_32", "function": "RGB LED"}, {"interface": "module", "pin": "17", "signal": "VDD33_VOUT2", "function": "3.3V电源输出"}, {"interface": "module", "pin": "18", "signal": "PA_24", "function": "SPI1_DIO，SD卡接口信号"}, {"interface": "module", "pin": "19", "signal": "PA_25", "function": "SPI1_DI，SD卡接口信号"}, {"interface": "module", "pin": "20", "signal": "PA_26", "function": "VSYS_1 to VCC33切换控制"}, {"interface": "module", "pin": "21", "signal": "PA_27", "function": "SD卡_CD信号"}, {"interface": "module", "pin": "22", "signal": "PA_28", "function": "SPI1_CLK，SD卡接口信号"}, {"interface": "module", "pin": "23", "signal": "PA_29", "function": "SPI1_CS，SD卡接口信号"}, {"interface": "module", "pin": "24", "signal": "PA_30", "function": "VSYS_1 to HR3V3切换控制"}, {"interface": "module", "pin": "25", "signal": "PA_31", "function": "传感器INT1"}, {"interface": "module", "pin": "26", "signal": "GND", "function": "接地"}, {"interface": "module", "pin": "27", "signal": "VBAT", "function": "3.7~4.7V电源输入"}, {"interface": "module", "pin": "28", "signal": "PA_20", "function": "vibrator PWM"}, {"interface": "module", "pin": "29", "signal": "PA_19", "function": "DB_UART_TXD, 程序下载及软件调试接口"}, {"interface": "module", "pin": "30", "signal": "PA_18", "function": "DB_UART_RXD, 程序下载及软件调试接口"}, {"interface": "module", "pin": "31", "signal": "PA_11", "function": "Charger I2C0_SDA"}, {"interface": "module", "pin": "32", "signal": "PA_10", "function": "Charger I2C0_SCL"}, {"interface": "module", "pin": "33", "signal": "AU_DAC1P_OUT", "function": "模拟音频输出信号"}, {"interface": "module", "pin": "34", "signal": "AU_DAC1N_OUT", "function": "模拟音频输出信号"}, {"interface": "module", "pin": "35", "signal": "GND", "function": "接地"}, {"interface": "module", "pin": "36", "signal": "MIC_BIAS", "function": "MIC偏置电压"}, {"interface": "module", "pin": "37", "signal": "MIC_ADC_IN", "function": "MIC输入信号"}, {"interface": "module", "pin": "38", "signal": "PA_09", "function": "触摸屏中断RST"}, {"interface": "module", "pin": "39", "signal": "PA_08", "function": "QSPI D3，LCD接口信号"}, {"interface": "module", "pin": "40", "signal": "PA_07", "function": "QSPI D2，LCD接口信号"}, {"interface": "module", "pin": "41", "signal": "PA_06", "function": "QSPI D1，E-Paper DC，LCD接口信号"}, {"interface": "module", "pin": "42", "signal": "PA_05", "function": "QSPI D0，E-Paper SDI，LCD接口信号"}, {"interface": "module", "pin": "43", "signal": "PA_04", "function": "QSPI CLK，E-Paper SCLK，LCD接口信号"}, {"interface": "module", "pin": "44", "signal": "PA_03", "function": "QSPI CS，E-Paper CS，LCD接口信号"}, {"interface": "module", "pin": "45", "signal": "PA_02", "function": "QSPI TE，E-Paper BUSY，LCD接口信号"}, {"interface": "module", "pin": "46", "signal": "PA_01", "function": "BL PWM，LCD接口信号"}, {"interface": "module", "pin": "47", "signal": "PA_00", "function": "RSTB，LCD接口信号"}, {"interface": "module", "pin": "48", "signal": "GND", "function": "接地"}, {"interface": "module", "pin": "49", "signal": "GND", "function": "接地"}, {"interface": "module", "pin": "50", "signal": "GND", "function": "接地"}, {"interface": "module", "pin": "51", "signal": "GND", "function": "接地"}, {"interface": "module", "pin": "52", "signal": "GND", "function": "接地"}, {"interface": "module", "pin": "53", "signal": "GND", "function": "接地"}, {"interface": "module", "pin": "54", "signal": "GND", "function": "接地"}, {"interface": "module", "pin": "55", "signal": "GND", "function": "接地"}, {"interface": "module", "pin": "56", "signal": "GND", "function": "接地"}, {"interface": "module", "pin": "57", "signal": "GND", "function": "接地"}, {"interface": "module", "pin": "58", "signal": "GND", "function": "接地"}, {"interface": "module", "pin": "58", "signal": "GND", "function": "接地"}, {"interface": "module", "pin": "60", "signal": "GND", "function": "接地"}, {"interface": "module", "pin": "61", "signal": "VBATS", "function": "电池电压检测输入"}, {"interface": "module", "pin": "62", "signal": "NC", "function": "NC"}, {"interface": "module", "pin": "63", "signal": "PA_15", "function": "MPI2_D0，SD1_CMD"}, {"interface": "module", "pin": "64", "signal": "PA_16", "function": "MPI2_CLK，SD1_D0"}, {"interface": "module", "pin": "65", "signal": "PA_17", "function": "MPI2_D3，SD1_D1"}, {"interface": "module", "pin": "66", "signal": "PA_14", "function": "MPI2_D2，SD1_CLK"}, {"interface": "module", "pin": "67", "signal": "PA_13", "function": "MPI2_D1，SD1_D3"}, {"interface": "module", "pin": "68", "signal": "PA_12", "function": "MPI2_CS，SD1_D2"}, {"interface": "30p", "pin": "1", "signal": "USB_VBUS_5V", "function": "USB TypeC VBUS"}, {"interface": "30p", "pin": "2", "signal": "USB_VBUS_5V", "function": "USB TypeC VBUS"}, {"interface": "30p", "pin": "3", "signal": "GND", "function": "接地"}, {"interface": "30p", "pin": "4", "signal": "GND", "function": "接地"}, {"interface": "30p", "pin": "5", "signal": "VBAT_S", "function": "VBAT电源输出，需和VBAT管脚短接"}, {"interface": "30p", "pin": "6", "signal": "VBAT", "function": "VBAT电源输入，需和VBAT_S管脚短接"}, {"interface": "30p", "pin": "7", "signal": "VSYS_S", "function": "VSYS电源输出，需和VSYS管脚短接"}, {"interface": "30p", "pin": "8", "signal": "VSYS", "function": "VSYS电源输入，需和VSYS_S管脚短接"}, {"interface": "30p", "pin": "9", "signal": "GND", "function": "接地"}, {"interface": "30p", "pin": "10", "signal": "GND", "function": "接地"}, {"interface": "30p", "pin": "11", "signal": "VCC_3V3_S", "function": "VCC_3V3电源输出，需和VCC_3V3管脚短接"}, {"interface": "30p", "pin": "12", "signal": "VCC_3V3", "function": "VCC_3V3电源输入，需和VCC_3V3_S管脚短接"}, {"interface": "30p", "pin": "13", "signal": "PA_36", "function": "Default USB_DM"}, {"interface": "30p", "pin": "14", "signal": "PB_39", "function": "Default I2C1_SDA"}, {"interface": "30p", "pin": "15", "signal": "PA_35", "function": "Default USB_DP"}, {"interface": "30p", "pin": "16", "signal": "PA_40", "function": "Default I2C1_SCL"}, {"interface": "30p", "pin": "17", "signal": "PA_32", "function": "Default RGN-LED data, 可以用做GPIO"}, {"interface": "30p", "pin": "18", "signal": "PA_30", "function": "Default Sensor power control，当GPIO使用时，会影响PA39和PA40"}, {"interface": "30p", "pin": "19", "signal": "PA_29", "function": "Default SPI1_CS，可以用做GPIO，扩展时核心板上的TF卡不能插入"}, {"interface": "30p", "pin": "20", "signal": "PA_24", "function": "Default SPI1_DO，可以用做GPIO，扩展时核心板上的TF卡不能插入"}, {"interface": "30p", "pin": "21", "signal": "PA_28", "function": "Default SPI1_CLK，可以用做GPIO，扩展时核心板上的TF卡不能插入"}, {"interface": "30p", "pin": "22", "signal": "PA_25", "function": "Default SPI1_DI，可以用做GPIO，扩展时核心板上的TF卡不能插入"}, {"interface": "30p", "pin": "23", "signal": "PA_27", "function": "Default SD_DET，可以用做GPIO，扩展时核心板上的TF卡不能插入"}, {"interface": "30p", "pin": "24", "signal": "PA_20", "function": "Default VIB PWM，可以用做GPIO，扩展时核心板上的马达不能焊接"}, {"interface": "30p", "pin": "25", "signal": "PA_19", "function": "Debug UART_TXD"}, {"interface": "30p", "pin": "26", "signal": "PA_34", "function": "KEY1，开关机和长按10s复位"}, {"interface": "30p", "pin": "27", "signal": "PA_18", "function": "Debug UART_RXD"}, {"interface": "30p", "pin": "28", "signal": "PA_43", "function": "KEY2，功能按键"}, {"interface": "30p", "pin": "29", "signal": "PA_11", "function": "Default I2C0_SDA"}, {"interface": "30p", "pin": "30", "signal": "PA_10", "function": "Default I2C0_SCL"}, {"interface": "22p", "pin": "1", "signal": "VBAT", "function": "VBAT电源输出"}, {"interface": "22p", "pin": "2", "signal": "PA_01", "function": "BL_PWM信号（TFT屏时使用）"}, {"interface": "22p", "pin": "3", "signal": "PA_07", "function": "QSPI D2，LCD接口信号"}, {"interface": "22p", "pin": "4", "signal": "PA_08", "function": "QSPI D3，LCD接口信号"}, {"interface": "22p", "pin": "5", "signal": "NC", "function": "NC"}, {"interface": "22p", "pin": "6", "signal": "NC", "function": "NC"}, {"interface": "22p", "pin": "7", "signal": "NC", "function": "NC"}, {"interface": "22p", "pin": "8", "signal": "NC", "function": "NC"}, {"interface": "22p", "pin": "9", "signal": "NC", "function": "NC"}, {"interface": "22p", "pin": "10", "signal": "NC", "function": "NC"}, {"interface": "22p", "pin": "11", "signal": "PA_02", "function": "QSPI TE，LCD接口信号"}, {"interface": "22p", "pin": "12", "signal": "PA_00", "function": "LCD Reset，LCD接口信号"}, {"interface": "22p", "pin": "13", "signal": "PA_04", "function": "QSPI CLK，SPI CLK，LCD接口信号"}, {"interface": "22p", "pin": "14", "signal": "PB_05", "function": "QSPI D0，SPI SDI，LCD接口信号"}, {"interface": "22p", "pin": "15", "signal": "PA_03", "function": "QSPI CS，SPI CS，LCD接口信号"}, {"interface": "22p", "pin": "16", "signal": "PA_06", "function": "QSPI D1，SPI DC，LCD接口信号"}, {"interface": "22p", "pin": "17", "signal": "VDD_3V3", "function": "3.3V电源输出"}, {"interface": "22p", "pin": "18", "signal": "PA_41", "function": "触摸屏INT中断信号"}, {"interface": "22p", "pin": "19", "signal": "PA_33", "function": "触摸屏I2C_SDA信号"}, {"interface": "22p", "pin": "20", "signal": "PA_37", "function": "触摸屏I2C_SCL信号"}, {"interface": "22p", "pin": "21", "signal": "PA_09", "function": "触摸屏RTN复位信号"}, {"interface": "22p", "pin": "22", "signal": "GND", "function": "接地"}];
+const state = { interface: "module", q: "" };
+const body = document.getElementById("pin-body");
+const count = document.getElementById("pin-count");
+const search = document.getElementById("pin-search");
+
+function renderPins() {
+  const q = state.q.replace(/_/g, "");
+  const rows = PIN_DATA.filter(r => {
+    if (r.interface !== state.interface) return false;
+    if (!q) return true;
+    const hay = (r.pin + " " + r.signal + " " + r.function).toLowerCase().replace(/_/g, "");
+    return hay.includes(q);
+  });
+  body.innerHTML = rows.map(r =>
+    `<tr><td>${r.pin}</td><td><code>${r.signal}</code></td><td>${r.function}</td></tr>`
+  ).join("");
+  count.textContent = `${rows.length} 项`;
+}
+document.querySelectorAll("[data-interface]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("[data-interface]").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    state.interface = btn.dataset.interface;
+    renderPins();
+  });
+});
+search.addEventListener("input", e => { state.q = e.target.value.trim().toLowerCase(); renderPins(); });
+renderPins();
+
+document.querySelectorAll("[data-tab]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("[data-tab]").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+    btn.classList.add("active");
+    document.getElementById(btn.dataset.tab).classList.add("active");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+});
+</script>
+</body>
+</html>
