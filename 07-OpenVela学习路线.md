@@ -217,10 +217,14 @@ nsh> ostest
 
 ### 验收（G-O1）
 
-- [ ] 能解释 `/dev/fb0`、`/dev/input0`、`/dev/buttons`、`/dev/i2c1`、`/dev/adc0`、`/dev/rtc0` 分别对应什么硬件
-- [ ] 所有板级 README 列出的外设至少验证一次
+- [x] 能解释 `/dev/fb0`、`/dev/input0`、`/dev/buttons`、`/dev/i2c1`、`/dev/adc0`、`/dev/rtc0` 分别对应什么硬件
+- [ ] 所有板级 README 列出的外设至少验证一次（部分通过：fb/ADC/RTC/LVGL/触摸节点 OK；按键事件、I2C 用户态扫描待查）
 - [ ] 能说出一个应用如何通过 `open/read/ioctl` 使用这些节点
-- [ ] 记录 `ostest` 结果
+- [x] 记录 `ostest` 结果（约 120 秒，未见失败；在 `nxevent` 处超时中断）
+
+> **2026-11-29 本机部分通过**：`fb` 390×450/16bpp，`adc` channel 5 = 3326，RTC 在走，
+> `/dev` 26 个节点；`buttons` 驱动已加载但用户态未捕获按下事件，`i2c` 用户态扫描
+> 受内核驱动占用。详见 `../progress/2026-11-29-OpenVela-O1外设自检.md`。
 
 ### 交付物
 

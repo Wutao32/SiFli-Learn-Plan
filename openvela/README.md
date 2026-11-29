@@ -213,14 +213,19 @@ python3 ~/SiFli-Wiki/黄山派学习计划/openvela/serial_nsh.py --port /dev/tt
 
 ---
 
-## 5. 下一步（O1）
+## 5. O1 外设自检进度
 
-- [ ] `nsh> ps` / `free` / `ls /dev` 基线记录
-- [ ] `fb` 显示测试（已验证 390×450、16 bpp）
-- [ ] `buttons 5` 按键测试（需要手动按 KEY1/KEY2）
-- [ ] `i2c dev` 扫描 FT6146 / AW32001 / IMU
-- [ ] `date` / `adc -n 1` / `ostest`
+- [x] `ps` / `free` / `ls /dev` 基线记录
+- [x] `fb` 显示测试：390×450、16 bpp、fblen 351000
+- [x] `adc -n 1`：channel 5 = 3326
+- [x] `date`：1970-01-01 00:00:11（RTC 在走，未校时）
+- [x] `ostest`：约 120 秒，stdio/libc/FPU/任务/队列/互斥/信号/定时器/调度未见失败；在 `nxevent` 处超时中断
+- [ ] `buttons`：驱动加载，mask `0x01`（PA43_KEY2），物理按下未捕获到用户态事件
+- [ ] `i2c dev`：bus 0/1 存在，但 FT6146/AW32001 由内核驱动占用，用户态扫描看不到
 - [ ] 写一个最小 NSH 应用
+
+> 完整记录：`../progress/2026-11-29-OpenVela-O1外设自检.md`。  
+> `buttons` 下一步查 `SF32LB52_BUTTON_KEY2_ACTIVE_LOW` 和 `GET_PIN_2(hwp_gpio1, 43)` 的映射。
 
 > 备注：本次 `uname -a` 显示 `arm nsh`，不是板级 README 示例里的
 > `arm lckfb_huangshan_pi`；这是配置/版本字符串差异，设备节点、8 MB PSRAM、

@@ -215,6 +215,7 @@ permalink: sifli-learn/checklist
 
 - [x] G-O0：`nsh>` 启动，`uname -a` 显示 `NuttX ... arm ...`，`free` 看到 8 MB PSRAM
 - [ ] G-O1：`/dev` 外设自检全部通过
+  > 2026-11-29 部分通过：`fb`、ADC、RTC、LVGL、设备节点 OK；按键用户态事件、I2C 用户态扫描、`ostest` 完整跑完待补。详见 `progress/2026-11-29-OpenVela-O1外设自检.md`。
 - [ ] G-O2：自己的 NuttX 应用从 NSH 启动，2 小时稳定
 - [ ] G-O3：390×450 LVGL 表盘 ≥ 30 fps，触摸可用
 - [ ] G-O4：IMU/光感/电池真实数据 + 功耗表；音频支持度有结论
