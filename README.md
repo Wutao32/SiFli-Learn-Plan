@@ -26,8 +26,13 @@
 | `assets/` | 板卡框图等本地资料 |
 | `资料/` | 芯片/模组/用户手册 PDF 本地副本（已纳入 Git） |
 | `scripts/fetch_docs.sh` | 重新下载官方 PDF |
+| `progress/` | 按日期存档的学习进度与复盘 |
 
 > 打开 `index.html` 可以看到带进度勾选的可视化路线图；所有勾选保存在浏览器本地。
+
+## 当前进度
+
+- **2026-11-29 · P0**：环境搭建、`hello_world` 编译、Windows/WSL 双路径烧录、串口验证、usbipd 自动重连。详见 [progress/2026-11-29-环境与第一个Demo.md](progress/2026-11-29-环境与第一个Demo.md)。
 
 ---
 

@@ -18,13 +18,15 @@
 
 ## P0｜第 1 周：看懂系统与工具链
 
-- [ ] 能独立编译 `hello_world`（`scons --board=sf32lb52-lchspi-ulp -j8`）
-- [ ] 能独立烧录（`uart_download.sh` 或 CodeKit）
-- [ ] 能看到 1,000,000 波特率启动日志
-- [ ] 能解释启动日志中的芯片型号、复位原因、SDK 版本
+- [x] 能独立编译 `hello_world`（`scons --board=sf32lb52-lchspi-ulp -j8`）
+- [x] 能独立烧录（`uart_download.sh` 或 CodeKit）
+- [x] 能看到 1,000,000 波特率启动日志
+- [x] 能解释启动日志中的芯片型号、复位原因、SDK 版本
 - [ ] 画出电源树、信号链、启动链草图
-- [ ] 知道 `build_sf32lb52-lchspi-ulp_hcpu/` 各产物作用
+- [x] 知道 `build_sf32lb52-lchspi-ulp_hcpu/` 各产物作用
 - [ ] 用 CodeKit MCP 重复一次构建/烧录/读串口
+
+> 2026-11-29：已完成编译、烧录、日志、构建产物认知；剩余电源树草图和 CodeKit MCP 全流程复现。详见 `progress/2026-11-29-环境与第一个Demo.md`。
 
 **G0 通过？** [ ]
 
