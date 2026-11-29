@@ -33,6 +33,7 @@ permalink: sifli-learn/readme
 | `scripts/fetch_docs.sh` | 重新下载官方 PDF |
 | `progress/` | 按日期存档的学习进度与复盘 |
 | `openvela/` | OpenVela 工作区笔记、构建/烧录/串口脚本 |
+| `openvela-repowiki/` | 板级 BSP 的 Repowise 索引、32 页代码 Wiki、查询手册 |
 | `hardware/` | 硬件系统图、完整引脚表、电源树、官方资料下载入口 |
 
 > 打开 `index.html` 可以看到带进度勾选的可视化路线图；所有勾选保存在浏览器本地。
@@ -43,6 +44,7 @@ permalink: sifli-learn/readme
 - **2026-11-29 · OpenVela O0**：复用 `/home/sf/openvela` 工作区，补齐 git-lfs / Zig host 工具，构建并 460800 烧录，NSH、8 MB PSRAM、LVGL 全部验证通过。详见 [progress/2026-11-29-OpenVela环境搭建.md](progress/2026-11-29-OpenVela环境搭建.md)。
 - **2026-11-29 · OpenVela O1（部分）**：`/dev`、`fb`、ADC、RTC、LVGL、`ostest` 多数子系统通过；按键用户态事件与 I2C 用户态扫描待查。详见 [progress/2026-11-29-OpenVela-O1外设自检.md](progress/2026-11-29-OpenVela-O1外设自检.md)。
 - **2026-11-29 · 进度总览**：O0 闭环，O1 部分通过，O2 未开始；下一步是 O1 收尾 + `hspi_demo`。详见 [progress/2026-11-29-OpenVela学习进度总览.md](progress/2026-11-29-OpenVela学习进度总览.md)。
+- **2026-11-29 · RepoWiki**：用 Repowise 建立板级 BSP 索引，导出 32 页 Markdown 代码 Wiki，并接入 OpenCode MCP。入口见 [openvela-repowiki/README.md](openvela-repowiki/README.md)。
 
 ## 硬件资源
 

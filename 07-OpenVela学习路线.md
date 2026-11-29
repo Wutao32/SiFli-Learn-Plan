@@ -11,7 +11,7 @@ permalink: 07-open-vela-学习路线
 > **目标**：在黄山派上完成一个可演示的 **OpenVela Watch**：NSH 启动、板级外设自检、NuttX 应用、LVGL 表盘、传感器/电源数据，连接/音频按官方支持度选做。
 >
 > **当前进度（2026-11-29）**：O0 已通过，O1 部分通过，O2 未开始。  
-> 现状、缺口和两周冲刺见 [progress/2026-11-29-OpenVela学习进度总览.md](progress/2026-11-29-OpenVela学习进度总览.md)；O1 逐项证据见 [openvela/peripheral-check.md](openvela/peripheral-check.md)。
+> 现状、缺口和两周冲刺见 [progress/2026-11-29-OpenVela学习进度总览.md](progress/2026-11-29-OpenVela学习进度总览.md)；O1 逐项证据见 [openvela/peripheral-check.md](openvela/peripheral-check.md)；板级代码索引见 [openvela-repowiki/README.md](openvela-repowiki/README.md)。
 
 ---
 

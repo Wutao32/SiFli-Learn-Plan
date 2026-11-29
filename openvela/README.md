@@ -6,7 +6,8 @@ permalink: openvela/readme
 
 > **状态**：O0 已通过，O1 部分通过（2026-11-29）。  
 > 工作区：`/home/sf/openvela`（约 36 GB，`dev-ai-contest-2026` 分支）。  
-> 路线图：`../07-OpenVela学习路线.md`；O1 证据与下一步：`peripheral-check.md`。
+> 路线图：`../07-OpenVela学习路线.md`；O1 证据与下一步：`peripheral-check.md`；  
+> 板级代码 Wiki：`../openvela-repowiki/README.md`（Repowise，32 页）。
 
 ---
 
