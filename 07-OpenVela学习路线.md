@@ -32,6 +32,8 @@ permalink: 07-open-vela-学习路线
 | 电源管理 | 未列入默认支持；需验证 NuttX PM 与板级实现 |
 
 > **重要**：openvela 的黄山派适配目前是“比赛分支 + 板级 bring-up”状态，不是 `trunk` 稳定主线。学习时要**锁定分支和 commit**，不要假设所有外设都已支持。
+>
+> **对照参考板**：`vendor/sifli/boards/sf32lb52/sf32lb52_lchspi_ulp/configs/nsh`。黄山派与思澈 SF32LB52-LCHSPI-ULP 参考设计硬件等价；如果 LCKFB board config 出问题，可用它判断是“板级配置”还是“芯片层依赖”问题。
 
 ### 早期踩坑记录（历史参考）
 
@@ -464,6 +466,7 @@ nsh> lvgldemo widgets
 | --- | --- |
 | `ipc_queue/Make.defs` 缺失 | 分支是否 `dev-ai-contest-2026`；`repo sync` 是否完整 |
 | `bf0_hal.h` / `core_cm33.h` 缺失 | 是否用了正确 board config；`vendor/sifli` 与 `libs` 是否同步 |
+| LCKFB board config 编译失败 | 对照 `sf32lb52_lchspi_ulp/configs/nsh`，判断板级还是芯片层问题 |
 | `-mfloat-abi=hard` 报错 | 不要手改公共仓；确认官方 board config / 工具链 |
 | `sftool` 连接失败 | 重新插拔 USB；确认 RTS 复位；1 Mbps 失败可试 460800 / `--compat` |
 | 只有 `SFBL` 反复重启 | 供电不足；换 5 V/2 A 或电池，别用弱 USB-A |
