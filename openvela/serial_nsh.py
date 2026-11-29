@@ -23,6 +23,18 @@ def main() -> int:
         default="uname -a,free,ls /dev",
         help="comma-separated NSH commands; empty string to skip",
     )
+    ap.add_argument(
+        "--delay",
+        type=float,
+        default=1.5,
+        help="seconds to wait after each command (default: 1.5)",
+    )
+    ap.add_argument(
+        "--settle",
+        type=float,
+        default=3.0,
+        help="seconds to wait after NSH prompt before the first command (default: 3)",
+    )
     args = ap.parse_args()
 
     s = serial.Serial(args.port, args.baud, timeout=0.3)
@@ -48,11 +60,15 @@ def main() -> int:
         s.close()
         return 1
 
+    if args.settle > 0:
+        time.sleep(args.settle)
+        s.reset_input_buffer()
+
     commands = [c.strip() for c in args.commands.split(",") if c.strip()]
     for cmd in commands:
         s.reset_input_buffer()
         s.write((cmd + "\n").encode())
-        time.sleep(1.5)
+        time.sleep(args.delay)
         data = s.read(65536)
         print(f"===== {cmd} =====")
         print(data.decode("utf-8", "replace"))

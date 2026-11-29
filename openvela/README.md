@@ -4,9 +4,9 @@ permalink: openvela/readme
 
 # OpenVela 工作区（黄山派）
 
-> **状态**：O0 已通过（2026-11-29）。  
+> **状态**：O0 已通过，O1 部分通过（2026-11-29）。  
 > 工作区：`/home/sf/openvela`（约 36 GB，`dev-ai-contest-2026` 分支）。  
-> 路线图：`../07-OpenVela学习路线.md`。
+> 路线图：`../07-OpenVela学习路线.md`；O1 证据与下一步：`peripheral-check.md`。
 
 ---
 
@@ -17,6 +17,7 @@ permalink: openvela/readme
 | 工作区 | `/home/sf/openvela` |
 | 分支 | `dev-ai-contest-2026` |
 | manifest | `14c1cd4`（2026-08-26） |
+| 版本锁定 | `manifest-pinned.xml`（逐仓库 commit，45 KB） |
 | vendor_sifli | `9c079ca`（2026-07-15） |
 | nuttx | `76354c63785`（2026-07-14） |
 | 板级 config | `vendor/sifli/boards/sf32lb52/lckfb_huangshan_pi/configs/nsh` |
@@ -184,6 +185,14 @@ python3 openvela/serial_nsh.py --port /dev/ttyUSB0 \
   --commands "uname -a,free,ls /dev,ps"
 ```
 
+`serial_nsh.py` 的 `--settle`（默认 3 s）用于等 LVGL/quickapp 日志安静下来，
+`--delay`（默认 1.5 s）用于给 `i2c dev` 这类慢命令留输出时间。扫描 I2C 时建议：
+
+```bash
+python3 openvela/serial_nsh.py --settle 6 --delay 6 \
+  --commands "i2c dev -b 1 0x29 0x30"
+```
+
 环境变量：
 
 | 变量 | 默认 |
@@ -192,6 +201,17 @@ python3 openvela/serial_nsh.py --port /dev/ttyUSB0 \
 | `OPENVELA_PORT` | `/dev/ttyUSB0` |
 | `OPENVELA_JOBS` | `8` |
 | `OPENVELA_FLASH_BAUD` | `460800` |
+
+### 3.1 版本锁定
+
+`manifest-pinned.xml` 由以下命令生成，记录了本次验证时每个仓库的 commit：
+
+```bash
+cd ~/openvela
+repo manifest -r -o ~/SiFli-Wiki/黄山派学习计划/openvela/manifest-pinned.xml
+```
+
+半年后复现时，先对照这个文件，不要直接假设 `dev-ai-contest-2026` 还是原来的代码。
 
 ---
 
@@ -219,13 +239,38 @@ python3 ~/SiFli-Wiki/黄山派学习计划/openvela/serial_nsh.py --port /dev/tt
 - [x] `fb` 显示测试：390×450、16 bpp、fblen 351000
 - [x] `adc -n 1`：channel 5 = 3326
 - [x] `date`：1970-01-01 00:00:11（RTC 在走，未校时）
-- [x] `ostest`：约 120 秒，stdio/libc/FPU/任务/队列/互斥/信号/定时器/调度未见失败；在 `nxevent` 处超时中断
+- [ ] `ostest`（部分）：约 120 秒，stdio/libc/FPU/任务/队列/互斥/信号/定时器/调度未见失败；在 `nxevent` 处超时中断，待 ≥300 秒完整跑
 - [ ] `buttons`：驱动加载，mask `0x01`（PA43_KEY2），物理按下未捕获到用户态事件
-- [ ] `i2c dev`：bus 0/1 存在，但 FT6146/AW32001 由内核驱动占用，用户态扫描看不到
+- [x] `i2c dev`：去掉 `-z` 后确认 `0x29`、`0x30`、`0x49`、`0x6A` 四个地址
+- [x] `lsm6dsl_reader`：连续输出加速度/陀螺仪/温度
 - [ ] 写一个最小 NSH 应用
 
-> 完整记录：`../progress/2026-11-29-OpenVela-O1外设自检.md`。  
-> `buttons` 下一步查 `SF32LB52_BUTTON_KEY2_ACTIVE_LOW` 和 `GET_PIN_2(hwp_gpio1, 43)` 的映射。
+> 完整记录：`../progress/2026-11-29-OpenVela-O1外设自检.md`；逐项证据与下一步：
+> `peripheral-check.md`。
+
+### 5.1 两个已定位的问题
+
+**按键**：板级 README 写 KEY1/KEY2，但驱动只注册 **KEY2（PA43）**；KEY1（PA34）是
+`PWRKEY`，`bsp_pinmux.c` 中该脚配置被注释，驱动未注册。KEY2 电路是
+`VBAT → SW2 → 5.1Ω → PA43`，15 kΩ 下拉，按下读到 1；**VBAT 没电时按下也读不到高电平**。
+先确认按的是 KEY2、VBAT 有电、按住 1–2 秒。
+
+**I2C**：`/dev/i2c0` = 硬件 I2C1（触摸 PA37/PA33），`/dev/i2c1` = 硬件 I2C2
+（传感器 PA40/PA39 + 充电 IC 0x49）。触摸不在 bus 1；板级 README 的
+`i2c dev 0x40 0x4f` 没写 `-b 1`，默认走 bus 0。
+
+实测（**不加 `-z`**）：
+
+```text
+i2c dev -b 1 0x29 0x30   # 0x29 LTR-303, 0x30 MMC5603NJ
+i2c dev -b 1 0x49 0x49   # 0x49 AW32001
+i2c dev -b 1 0x6a 0x6a   # 0x6A LSM6DS3
+lsm6dsl_reader           # 连续加速度/陀螺仪/温度
+```
+
+注意：用户态 `i2c get` 在该总线上会返回 `00` 或 `Transfer failed`，
+但驱动启动时的 `WHO_AM_I` 检查和 `lsm6dsl_reader` 都正常。传感器数据以
+`/dev/lsm6dsl0` 为准。
 
 > 备注：本次 `uname -a` 显示 `arm nsh`，不是板级 README 示例里的
 > `arm lckfb_huangshan_pi`；这是配置/版本字符串差异，设备节点、8 MB PSRAM、
